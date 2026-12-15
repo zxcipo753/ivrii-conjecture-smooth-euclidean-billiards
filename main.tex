@@ -86,11 +86,15 @@ For every regular periodic state \(z\) on the collision section and every
 integer \(q\ge 1\) with \(B^q(z)=z\), some derivative of \(B^q-\mathrm{id}\)
 at \(z\) of finite positive order is nonzero.
 
-The regular periodic states have Liouville measure zero, both on the collision
-section and for the interior billiard flow. They lie in a countable union of
-smooth hypersurfaces in each space. Their Hausdorff dimensions are at most
-\(2d-3\) on the collision section and \(2d-2\) in the unit interior phase
-space. Both bounds are sharp.
+Here a regular periodic flow trajectory means a periodic billiard trajectory
+having a finite itinerary of transverse boundary collisions in a period, with
+no intervening boundary contact. The regular periodic states have Liouville
+measure zero, both on the collision section and for the interior billiard flow
+(for the full flow, states with grazing or finite-time collision accumulation
+form an additional null exceptional set). The regular periodic states lie in a
+countable union of smooth hypersurfaces in each space; their Hausdorff
+dimensions are at most \(2d-3\) on the collision section and \(2d-2\) in the
+unit interior phase space, and both bounds are sharp.
 \end{mainthm}
 
 No convexity, analyticity, curvature-sign or genericity hypothesis is imposed.
@@ -1169,8 +1173,7 @@ coefficients \([-v_2:v_1:x_1 v_2-x_2 v_1]\). The result is polynomial in velocit
 on a straight flight or by reflection on a regular complex arc of \(M\) with nonisotropic
 tangent. The equality on the generic pencil extends there by the polynomial identity. The
 integral is nonconstant on unit vectors since no factor of \(I\) divides \(J\). We invoke
-Glutsyuk's theorem \cite[Definition~1.30 and Theorem~1.36]{GlutsyukIntegral}, or equivalently
-\cite[Theorem~1.25]{GlutsyukIntegral} on the dual.
+Glutsyuk's theorem \cite[Definition~1.30 and Theorem~1.36]{GlutsyukIntegral}.
 
 A collection of complex holomorphic mirrors with a non-geodesic arc and such a polynomial
 integral is confocal, hence the arc lies in a conic. This contradicts \(d\ge3\). Therefore the
@@ -1235,10 +1238,14 @@ detailed in Section~\ref{sub:12:2}. Suppose
 Here \(a,b\) are functions on single-sheet incidence, with the same line \(L\). We will only
 apply this when at least one has even order at the tangent section. For example any function of
 \(L\) or \(R_P L\) has even order there, since the tangent section is simply ramified over the
-dual and fixed by reflection. This parity is also its parity at the generic diagonal on the
-normalized ordered product, by the chord parametrization. More explicitly, as the second point
-approaches the first one the direction of the chord varies to order one there by ordinary
-quadratic contact.
+dual and fixed by reflection. For a hypersurface in dimension \(d\ge 3\) the diagonal in the
+ordered product of two contacts has codimension \(d-1\ge 2\), so there is no height-one local
+ring at the diagonal itself; instead we use the valuation of the exceptional divisor of the
+blowup of the diagonal on the normalized ordered product. In local graph variables, writing the
+second position increment as \(s v\) with one coordinate of \(v\) normalized, the chord
+approaches tangency to first order at generic direction by ordinary quadratic contact, and
+exchange of the two contacts induces \(s\mapsto -s\) while fixing the residue direction. The
+parity at the tangent section is therefore also the parity at this exceptional divisor.
 
 Choose equivariant roots \(w_{ij}^2=a_i b_j\) for \(i\ne j\) in the splitting field, using
 \eqref{eq:5:4}. For \(r_{ij}=w_{ij}/w_{ji}\), the products \(r_{ij}r_{jk}r_{ki}\) are signs,
@@ -1255,11 +1262,11 @@ divided by \(H b_i b_j b_k\) is a square root of \(H\) in the splitting field. H
 
 If \([H]=0\), use equivariant roots \(u_{ij}^2=b_i b_j\). The order of \(b\) is even at the
 tangent section by the parity hypothesis and the equality of the two classes on one sheet. The
-ratio \(u_{ji}/u_{ij}\) is a sign. At the ordered diagonal \(u\) has even order since its square
-has twice the order of \(b\), and interchange negates the transverse parameter to first order.
-The sign must be positive. Now \(u_{ij}/b_j\) has inverse under exchange and its triangle
-products are constant signs. The same cocycle argument gives descent of \([b]\), and hence
-\([a]\), to \(K\).
+ratio \(u_{ji}/u_{ij}\) is a sign. At the exceptional divisor of the blown-up ordered diagonal
+\(u\) has even valuation since its square has twice the order of \(b\), and exchange sends the
+transverse parameter \(s\) to \(-s\) while fixing the residue direction. The sign must be
+positive. Now \(u_{ij}/b_j\) has inverse under exchange and its triangle products are constant
+signs. The same cocycle argument gives descent of \([b]\), and hence \([a]\), to \(K\).
 
 If \([H]=\delta_M\), call the resulting condition on a one-sheet class \([b]\) the condition
 \begin{equation}\label{eq:5:5}
@@ -3067,16 +3074,15 @@ residual splitting field. Then the intervening \(Q\) prevents the exception of a
 every later step. These are precisely the hypotheses of the one-sheet argument in
 Section~\ref{sub:5:3}, when the retained group has degree at least three.
 
-For its two-distinct-sheet argument the diagonal in the product of two mirror hypersurfaces may
-now have codimension greater than one. Use the exceptional valuation of its blowup instead. In
-local graph variables put the second position increment equal to \(s v\) with one coordinate of
-\(v\) normalized. At generic direction this gives an ordinary contact with the chord approaching
-tangency to order one, and exchange negates \(s\) to first order while fixing the residual
-generic tangent data. This gives exactly the parity condition needed there. Any class from
-either incident line has even valuation at the tangent section of the single-contact field by
-the simple fold and the reflection involution. The sign exception for \(e=4\) in that argument
-is excluded for the self-reflected sign, even after addition of a base class, by
-Section~\ref{sec:11}.
+For its two-distinct-sheet argument we use the blowup exceptional-divisor valuation of the
+diagonal established in Section~\ref{sub:5:3} (where the diagonal in the product of two mirror
+hypersurfaces has codimension \(d-1\ge 2\) for \(d\ge 3\)): in local graph variables with second
+position increment \(s v\) and one coordinate of \(v\) normalized, generic direction gives
+ordinary contact with the chord approaching tangency to order one, and exchange sends
+\(s\mapsto -s\) while fixing the residual generic tangent data. Any class from either incident
+line has even valuation at the tangent section of the single-contact field by the simple fold
+and the reflection involution. The sign exception for \(e=4\) in that argument is excluded for
+the self-reflected sign, even after addition of a base class, by Section~\ref{sec:11}.
 
 \subsubsection*{A residual cubic calculation}
 
@@ -3579,7 +3585,7 @@ In assertion 2 a common sign at opposite algebraic ends is propagated one letter
 an intervening nonalgebraic \(M\), the current left class \(f\) is still a sum of distinct
 pairwise interchangeable algebraic signs. Its pullback on the incoming side of the \(M\)
 incidence agrees with a class from the suffix on the outgoing side. The incidence is free over
-the suffix by the shorter assertion. Section~\ref{sub:13:1}fore gives a class of the outgoing
+the suffix by the shorter assertion. Section~\ref{sub:13:1} therefore gives a class of the outgoing
 ray field. It is the same \(f\) by Section~\ref{sub:13:2}, and Section~\ref{sub:13:3} gives
 interchange of each of its labels with \(M\), since the sign supports have precisely the
 conormal property of Section~\ref{sec:9}.
@@ -3588,9 +3594,11 @@ Removing this free step from the field kills no square class. Thus one proceeds 
 \(f\), without any extra sign. At each algebraic step the argument in Section~\ref{sub:12:3},
 applies with the extended one-sheet descent and the shorter kernels. In particular the possible
 extra cubic and quartic terms there still use only algebraic marks. The original end label
-survives exactly as in that proof. This proves assertion 2. For assertion 1, if the opposite end
-is free it preserves the shorter splitting by regularity. Otherwise use assertion 2 and the same
-exceptional equal-label reduction as in Section~\ref{sec:12}.
+survives exactly as in that proof. This proves assertion 2. For assertion 1, if the opposite end \(C\) is free (nonalgebraic) over the middle \(I\),
+then the extension \(E_{IC}/E_I\) is regular (already established at length \(N-1\) on \(IC\)),
+so base change by \(E_{IC}\) preserves the full splitting field \(N_M\) of \(M\) over \(E_I\).
+Otherwise both ends are algebraic, and we use assertion 2 and the same exceptional equal-label
+reduction as in Section~\ref{sec:12}.
 
 The marked kernel at a first algebraic nonquadric is the argument of Section~\ref{sub:12:4},
 including the residual cubic calculation of Section~\ref{sub:12:2}. Its only tower uses are
@@ -3747,6 +3755,16 @@ final position is algebraic over \(E_0(J_A)\). This argument uses only free inci
 identities. It will also work with finite dependence over each individual free product in place
 of equality.
 
+Notice the order of specializations when this descent is combined with
+Sections~\ref{sub:15:2}--\ref{sub:15:3} below: here we specialize first to a generic ordinary
+tangent of the nonalgebraic mirror \(A\), whose tangent ray is still generic in full ray space,
+so the full background \(E\) (including \(G\)) specializes regularly and can be discarded after
+descending algebraicity to \(E_0(J_A)\). Only afterward, in
+Sections~\ref{sub:15:2}--\ref{sub:15:3}, do we specialize an algebraic mirror \(M\) to ordinary
+grazing (which restricts the ray to a proper divisor); at that second grazing place only the
+two-mark algebraic field \(E_0=HH'\) and the descended finite extension are retained, without
+specializing the original background \(G\).
+
 Apply Section~\ref{sec:3} at a generic ordinary tangent to \(A\). We exclude rank \(m-1\) of the
 final limiting position. In that event the image hypersurface of rays would be locally the set
 of lines through a smooth formal submanifold of dimension \(m-1\) in projective space. Indeed
@@ -3812,16 +3830,19 @@ grazing must satisfy the restored graph equation by the Taylor formula of Sectio
 Since the root is ordinary double at zero, all its Puiseux coefficients are algebraic over the
 same initial data. For instance, take the graph coordinate along the line, prepare the incidence
 equation to degree two in that coordinate and use the quadratic formula. One may do this at the
-generic residue center. The coefficients of the successive (w)-terms use just the recentered
+generic residue center. The coefficients of the successive \(w\)-terms use just the recentered
 initial jets, the chosen tangent directions and algebraic branches of \(E_0\). No element of an
 additional transcendence basis of \(E/E_0\) is needed.
 
 For clarity on the last dimension argument, choose this additional basis independently at the
-tangent incidence and Taylor transport it with the line. It stays algebraically independent over
-the field generated by \(E_0(J_A)\) and the final position in the expansion. A cleared
-polynomial relation of lowest order in the transverse parameter would contradict independence of
-the initial basis values, since their coefficients there are algebraic over the independent
-tangency data.
+tangent incidence and Taylor transport it with the line. Since the limiting position \(Q_0\) is
+regular at the generic tangent center and the initial basis values are algebraically independent
+over the base field of tangency data, the transported basis remains algebraically independent
+over the power-series fraction field of the tangency parameters and hence also over its
+algebraic closure, which contains the field generated by \(E_0(J_A)\) and the final position in
+the expansion. A cleared polynomial relation of lowest order in the transverse parameter would
+contradict independence of the initial basis values, since their coefficients there are
+algebraic over the independent tangency data.
 
 One can either use Taylor series in the other tangential variables or take their generic center
 before expanding. In the former case take also the lowest total degree in those increments after
@@ -3967,6 +3988,10 @@ case.
 We describe a formal place of the two choices. Use a generic ordinary nonisotropic tangent to
 \(M\). For a quadratic power, choose its initial order and write \(n\ge1\) for its number of
 advances, so reversal of the root order gives its inverse. For any other step set \(n=1\).
+As noted in Section~\ref{sub:14:2}, when \(M\) is algebraic this grazing ray lies on a proper
+divisor of ray space; in that case descent to \(E_0=HH'\) has already been performed at a
+generic tangent of \(A\) (whose ray is generic), so at grazing of algebraic \(M\) only \(E_0\)
+and the descended finite extension are used, without specializing the original background \(G\).
 
 At a recentered ordinary tangent there is a double cover of the ray space selecting the nearby
 contact. Use coordinates \((x,w)\) on this cover in which the ray has coordinates \((x,z=w^2)\),
@@ -4256,37 +4281,60 @@ are still nonzero. Reflection and the second near solution use only regular form
 the \(M\) double cover. These dimension and coefficient arguments use finite subsets when a
 field has infinitely many jets.
 
-We detail the reexpansion here, since dimension at the joint center alone does not prove
-independence of the second near \(M\) mark. On the \(M\) cover alone use exactly the coordinates
-of Section~\ref{sub:15:4}. Write \(\theta\) for the graph-coordinate and free-slope increments
-of the \(M\) mark on the \emph{middle} line \(L\). Together with \(\nu\) these are regular
-coordinates. In fact passing from the marked input line to the marked middle line at this same
-point is an involution, regular also at grazing. Both \(w\) and \(\nu\) are smooth parameters
-cutting out the same divisor, so they differ by a unit. Put
+\begin{lemma}[Coefficient-field independence on the joint fold divisor]\label{lem:joint-fold-coeff}
+Let \(\theta\) be the graph-coordinate and free-slope increments of the \(M\) mark on the middle
+line \(L\), so that \((\theta,\nu)\) are regular coordinates on the \(M\) cover (with
+\(\nu\) cutting out the same smooth divisor as \(w\)), and put
+\(D(\theta,\nu)=D_A(L_-(\theta,\nu))\) and
 \[
-D(\theta,\nu)=D_A(L_-(\theta,\nu)).
+R=\mathbb C'[[\theta,\nu,a]]/(a^2-D(\theta,\nu)),\qquad
+k_1=\operatorname{Frac}(R/(\nu)),
 \]
-One partial derivative of \(D(\theta,0)\) in \(\theta\) is a unit by independence of the
-conormals. Over the enlarged coefficient field \(\mathbb C'\) the joint ring is
-\[
-R=\mathbb C'[[\theta,\nu,a]]/(a^2-D(\theta,\nu)).
-\]
-Let \(k_1=\operatorname{Frac}(R/(\nu))\). There is an embedding \(R\hookrightarrow k_1[[\nu]]\)
-fixing the \(\theta\)'s, lifting the selected residue root \(a\) by its simple equation over
-this field. Indeed \(R\) is free with basis \(1,a\) over the \((\theta,\nu)\) ring by division
-by the distinguished polynomial. The two basis residues are independent over
-\(\operatorname{Frac}(\mathbb C'[[\theta]])\), since \(D(\theta,0)\) is a smooth parameter.
-Taking the least order in \(\nu\) proves injectivity.
+over the enlarged coefficient field \(\mathbb C'\). Choose a relative transcendence basis of
+\(G\) over the middle ray and a relative transcendence basis of the transverse \(A\) incidence
+over its own ray \(L_-\). Then:
+\begin{enumerate}
+\item There is an embedding \(R\hookrightarrow k_1[[\nu]]\) fixing \(\theta\) and lifting the
+selected residue root \(a\);
+\item After restoring the parameter \(a\) on the divisor \(\nu=0\), the two chosen relative
+transcendence bases are jointly algebraically independent in \(k_1\) over the translated \(M\)
+tangent data, and remain jointly independent in \(k_1((\nu))\) over the field generated by the
+two nearby \(M\) contacts \(H,H'\);
+\item Consequently, the meromorphic coefficient identities of Section~\ref{sub:15:4} apply in
+\(k_1((\nu))\), including when the original rational expression in \eqref{eq:15:2} has a pole at
+the closed double-tangent center.
+\end{enumerate}
+\end{lemma}
 
-In this embedding the coefficients of \(H,H'\) require just the translated \(M\) tangent data.
-The calculation for two nearby points of Section~\ref{sec:3} applies with that very slope
-parameter and with the marked point on \(L\) fixed. A relative basis of \(G\) over the middle
-line and a relative basis of the transverse \(A\) incidence over its line remain independent
-over this two-contact field by least \(\nu\)-order and independence on \(\nu=0\). The algebraic
-identifications follow by the free product with \(G\) and the free input incidence. Each
-calculation can be checked on a finite set of jets and basis elements. Thus the coefficient
-identities of Section~\ref{sub:15:4} apply in \(k_1((\nu))\), including when the original
-rational expression has a pole at the joint center.
+\begin{proof}
+Passing from the marked input line to the marked middle line at the same \(M\) contact is an
+involution, regular also at grazing, so \((\theta,\nu)\) are regular coordinates and \(\nu\)
+differs from \(w\) by a unit. By linear independence of the conormals, one partial derivative of
+\(D(\theta,0)\) in \(\theta\) is a unit, so \(D(\theta,0)\) is a smooth parameter. Division by
+the distinguished polynomial \(a^2-D(\theta,\nu)\) makes \(R\) free with basis \(1,a\) over
+\(\mathbb C'[[\theta,\nu]]\). Since \(1\) and \(a\) are linearly independent modulo \(\nu\)
+over \(\operatorname{Frac}(\mathbb C'[[\theta]])\), lifting the simple residue root \(a\) over
+\(k_1\) defines a homomorphism \(R\to k_1[[\nu]]\) fixing \(\theta\), which is injective by
+examining the least \(\nu\)-order of any element written in the basis \(1,a\).
+
+At the closed double-tangent center alone, finite jet truncations have dimension one smaller
+than on the divisor \(\nu=0\), so independence cannot be tested at the closed center. On
+\(\nu=0\), however, restoring the parameter \(a\) restores the contact angle of \(A\) (whose
+leading term is a unit times \(a\)) and hence the full transverse \(A\)-incidence dimension over
+its ray \(L_-\), while the \(M\) tangent data and \(G\) are chosen as in Section~\ref{sub:15:4}.
+Thus the relative transcendence basis of \(G\) over the middle ray and the relative
+transcendence basis of the transverse \(A\) incidence over its own ray are jointly independent
+in \(k_1\) over the translated \(M\) tangent data.
+
+In the embedding \(R\hookrightarrow k_1[[\nu]]\), the series for \(H,H'\) use only the
+translated \(M\) tangent data in their coefficients, and the two-point calculation of
+Section~\ref{sec:3} applies with that slope parameter and fixed marked point on \(L\). A
+nontrivial polynomial relation among the two relative bases over the two-contact field in
+\(k_1((\nu))\) would, at lowest \(\nu\)-order, contradict their joint independence in \(k_1\).
+The remaining algebraic identifications follow from the free product with \(G\) and the free
+input incidence, checked on finite subsets of jets and basis elements. Hence the Laurent
+identities of Section~\ref{sub:15:4} transfer to \(k_1((\nu))\).
+\end{proof}
 
 In this completion along \((w)=(\nu)\) with the other variables in the coefficient fraction
 field, the contact \(Q'\) must therefore be the near point of the \emph{given} \(A\) germ on
@@ -5129,15 +5177,15 @@ Shorter end assertions on the paths with one or both ends removed, and the two-c
 \addlinespace[3pt]
 Disjointness at two algebraic ends &
 None &
-Splitting for an end with the middle, and transfer and descent on the middle, of length at most \(N-2\) \\
+Splitting for each individual end over the middle (length \(N-1\)); propagation, transfer, descent and retained splitting-field comparisons internal to the middle (length at most \(N-2\)) \\
 \addlinespace[3pt]
 Splitting at an algebraic end &
 Disjointness for the two ends &
-Shorter splitting, or a regular opposite end extension over the middle \\
+Shorter splitting (length \(N-1\)), or when the opposite end \(C\) is nonalgebraic, regularity of \(E_{IC}/E_I\) (length \(N-1\)) preserving the full splitting field \(N_M\) over \(E_I\) \\
 \addlinespace[3pt]
 Kernel from a first nonquadratic algebraic incidence &
-Splitting and disjointness &
-Marked and ray kernels for the suffix, and the residual cubic or quartic tests \\
+Disjointness and splitting (already proved at length \(N\)) &
+Marked and ray kernels for the suffix (length \(N-1\)), and the residual cubic or quartic tests \\
 \addlinespace[3pt]
 Kernel from the input ray &
 The preceding steps &
@@ -5147,11 +5195,13 @@ Shorter ray kernel, including after changing the order of the suffix \\
 \endgroup
 \end{center}
 
-For example, in the comparison of the two algebraic ends, to retain the splitting field of an
-internal letter while adding the other internal letters, one uses disjointness only on
-\emph{subintervals of the middle}. In contrast, a marked-kernel calculation at the very first
-position can use the full word for such a disjointness assertion, which has by then been proved.
-In the nonalgebraic end argument, the comparison changes one choice over the fixed right
+For example, in the comparison of the two algebraic ends, each individual end group over the
+middle uses splitting at length \(N-1\), whereas retaining the splitting field of an internal
+letter while adding the other internal letters, together with transfer and descent across the
+middle, uses only \emph{subintervals of the middle} (length at most \(N-2\)). By contrast, the
+marked-kernel calculation at the very first position uses disjointness on the full word of
+length \(N\), and is invoked strictly after disjointness and splitting at length \(N\) have been
+proved. In the nonalgebraic end argument, the comparison changes one choice over the fixed right
 remainder. It does not assume that all the choices of the whole word vary independently.
 
 \subsubsection*{Proving freeness at the present length}
@@ -5334,10 +5384,15 @@ and the elapsed time in the open flight interval. This is a smooth coordinate ch
 transversality. A previous tangency gives a null set by the tangent-line parametrization with
 one additional parameter along the line. Boundedness ensures a backward line reaches the
 boundary. Thus section null sets suspend to null sets of interior states, by the product measure
-theorem and countable smooth charts. A periodic motion with no collision accumulation crosses
-the section at a periodic state, proving the same conclusion for the flow. For the assertion at
-all nonzero speeds include the speed as one more positive scalar parameter. Zero velocity is
-itself a null set.
+theorem and countable smooth charts. Every regular periodic flow trajectory (a periodic
+trajectory with a finite itinerary of transverse collisions in a period and no intervening
+boundary contact) crosses the section at a periodic state, proving the measure-zero, countable
+hypersurface, and Hausdorff dimension assertions for regular periodic flow trajectories. The
+excluded grazing and finite-time collision-accumulation trajectories form a null exceptional set
+in phase space; no hypersurface cover or Hausdorff dimension bound is asserted for any
+arbitrarily extended flow on that exceptional set. For the measure assertion at all nonzero
+speeds include the speed as one more positive scalar parameter; zero velocity is itself a null
+set.
 
 \subsection{Order of contact and dimension of the periodic set}\label{sub:18:4}
 
