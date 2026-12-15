@@ -1,7 +1,7 @@
 """Exact regression tests for the action and its square-class obstruction.
 
-These finite tests check the algebra used in PROOF.md and the local
-ramification example in FAILURE_MEMO.md. They do not decide Ivrii's
+These finite tests check action identities and a local example of
+ramification. They do not decide Ivrii's
 conjecture. Standard library only. Assertions remain active under -O.
 """
 from fractions import Fraction as Q

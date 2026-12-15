@@ -10,7 +10,7 @@ import sys
 
 def main():
     base = Path(__file__).resolve().parent
-    required = set(('action active commutation descent directions ends flex grazing higher_signs '
+    required = set(('action active commutation descent directions double ends flex grazing higher_signs '
                     'jets norm prolongation quadric section small_degrees switch symmetry trace transfer '
                     'transport web').split())
     names = {q.stem[7:] for q in base.glob('verify_*.py')}

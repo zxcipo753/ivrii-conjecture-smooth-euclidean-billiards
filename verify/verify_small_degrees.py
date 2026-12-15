@@ -1,4 +1,4 @@
-"""Exact identities and degree tests used in SMALL_DEGREES.md.
+"""Exact identities and degree tests for the low-degree cases.
 
 All integer polynomial comparisons in the indicated families are exact.
 The tests of sample projective placements do not replace the geometric
@@ -99,7 +99,7 @@ def lincomb(c, values):
 
 def cubic_height(nodal, matrix):
     # Transformed tangent coefficient triples in ordinary Euclidean axes.
-    # Parametrizations are as in (3), homogeneous degree k=4 or 3.
+    # Parametrizations are as in Section 11.2, equation (11.1), homogeneous degree k=4 or 3.
     if nodal:
         basis = ((0, 0, 1), (0, -2, 0, 0, 1), (1, 0, 0, -2))
         k, exponent = 4, 2

@@ -21,6 +21,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -37,43 +38,47 @@
 \clubpenalty=5500
 \allowdisplaybreaks[1]
 
-\title{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories for Smooth Euclidean Billiards}
+\title{Finite-Order Nondegeneracy and Measure-Zero\\Periodic Trajectories for Smooth Euclidean Billiards}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 15, 2026}
+\date{15 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let \(\Omega\subset\mathbb R^d\) be a bounded domain with \(C^\infty\) boundary,
-\(d\ge 2\), and let \(B\) be its specular billiard collision map. We prove that
-at every regular periodic state, for every positive iterate \(B^q\) fixing it,
-some derivative of \(B^q-\mathrm{id}\) of finite positive order is nonzero.
-This resolves the Safarov--Vassiliev conjecture for regular Euclidean billiards
-and implies Ivrii's 1980 conjecture. On the collision section and in the unit
-interior phase space the regular periodic states have Liouville measure zero
-and lie in countable unions of smooth hypersurfaces. The respective Hausdorff
-dimension bounds \(2d-3\) and \(2d-2\) are attained by the unit ball.
+Let \(B\) be the collision map of a bounded \(C^\infty\) domain in
+\(\mathbb R^d\), \(d\ge2\). At every regular fixed point of every positive
+iterate \(B^q\), some positive-order derivative of \(B^q-\mathrm{id}\) is
+nonzero. This proves the collision-map form of the Safarov--Vassiliev
+conjecture and implies Ivrii's measure-zero conjecture. The regular periodic
+sets on the section and in the unit interior phase space lie in countable
+unions of smooth hypersurfaces. The resulting dimension bounds \(2d-3\)
+and \(2d-2\) are sharp.
 
-The underlying result is that any formal identity on oriented lines obtained
-by transverse reflections in real formal hypersurface graphs and a final
-Euclidean isometry has zero optical action. It also gives a null set of regular
-exterior rays satisfying Plakhov's line-return condition. For fixed \(d,q\)
-we obtain a computable order bound \(N(d,q)\) uniform over tables. Boundary
-regularity \(C^{N(d,q)+1}\) suffices for nullity at this iterate, and the measure
-of returns within \(\epsilon\) is locally \(O(\epsilon^{1/N(d,q)})\) on the
-regular domain.
+The obstruction is local. A formal identity on oriented lines obtained from
+transverse reflections in real formal graphs and a final isometry has zero
+optical action. A periodic polygon has positive action. We prove the
+obstruction by tracking the choice of orientation in the field generated
+by the unoriented lines and the individual mirror jets.
+
+For fixed \(d,q\) the least uniform positive order bound is computable. It
+equals one for two collisions and two for three. For a two-bounce
+orbit traversed twice the largest possible order is seven in dimension
+two, five in dimension three and three in higher dimensions. On compact subsets of the
+regular domain the fixed set has a tube of volume \(O(\epsilon)\) at radius
+\(\epsilon\). We also bound the volume of approximate returns and treat
+exterior rays returning to their original oriented lines.
 \end{abstract}
 
-\section*{Introduction}
 \phantomsection
+\section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
 
 \subsection*{Statement and scope}
 
 In the two-term spectral asymptotics of Ivrii~\cite{Ivrii}, the dynamical
 hypothesis concerns the measure of periodic billiard trajectories.
-A pointwise question underlies this hypothesis. Can a regular trajectory
+Can a regular trajectory
 close in such a way that every Taylor coefficient of the return map agrees
 with that of the identity? In the terminology of Safarov and
 Vassiliev~\cite{SV}, this is the question of absolute periodicity of infinite
@@ -86,13 +91,14 @@ For every regular periodic state \(z\) on the collision section and every
 integer \(q\ge 1\) with \(B^q(z)=z\), some derivative of \(B^q-\mathrm{id}\)
 at \(z\) of finite positive order is nonzero.
 
+\pagebreak
 Here a regular periodic flow trajectory means a periodic billiard trajectory
 having a finite itinerary of transverse boundary collisions in a period, with
 no intervening boundary contact. The regular periodic states have Liouville
 measure zero, both on the collision section and for the interior billiard flow
 (for the full flow, states with grazing or finite-time collision accumulation
 form an additional null exceptional set). The regular periodic states lie in a
-countable union of smooth hypersurfaces in each space; their Hausdorff
+countable union of smooth hypersurfaces in each space. Their Hausdorff
 dimensions are at most \(2d-3\) on the collision section and \(2d-2\) in the
 unit interior phase space, and both bounds are sharp.
 \end{mainthm}
@@ -102,18 +108,32 @@ The period is unrestricted. The assertion applies to every multiple of the
 least period. In dimension one every regular trajectory in an interval is
 periodic.
 
-For period three, Rychlik~\cite{Rychlik} proved the measure-zero assertion
-for smooth strictly convex planar tables. Wojtkowski~\cite{Wojtkowski}
-gave a Jacobi-field proof that the period-three set is nowhere dense in
-that setting. Vorobets~\cite{Vorobets} treated the measure question for
-period three in arbitrary dimension. For quadrilateral trajectories in
-the plane, Glutsyuk and Kudryashov~\cite{GK} excluded an open family.
-The distinction between an open family and a single flat return germ
-matters for smooth boundaries. A smooth map may agree to all orders with
-the identity at a point without agreeing with it in any neighborhood.
-Moreover, Callis~\cite[Theorem~1]{Callis} constructs planar billiards with
-arbitrarily high finite orders of degeneracy. We therefore keep the entire
-formal return and recover a uniform order only after fixing the iterate.
+For period three, Rychlik~\cite{Rychlik} proved nullity for smooth strictly
+convex planar tables. Wojtkowski~\cite[\S4]{Wojtkowski} used Jacobi fields to
+exclude interior. Vorobets~\cite{Vorobets} proved nullity in every dimension
+for piecewise \(C^1\) boundaries. In the plane Merenkov and
+Zharnitsky~\cite[Theorem~1.1]{MZ} obtained the sharp dimension bound one for
+\(C^3\) boundaries. For planar quadrilaterals Glutsyuk and
+Kudryashov~\cite[Theorems~2--4]{GK} proved nullity for piecewise \(C^4\)
+boundaries by reducing to the exclusion of an open analytic family.
+Fierobe~\cite[Theorem~3.40]{Fierobe} gives a local smooth-to-analytic
+reduction for pseudo-reflective billiards. Jandhyala's
+preprint~\cite[Theorem~1.2 and Corollaries~1.3--1.4]{Jandhyala} excludes
+complex analytic five-reflective planar billiards and reports the resulting
+period-five measure theorem, using that reduction in the smooth case.
+
+A different way of allowing arbitrary periods is to restrict the table.
+Weinreich~\cite{Weinreich} proves the measure assertion for bounded components
+cut out by a planar polynomial with algebraically independent coefficients
+over \(\mathbb Q\). For strictly convex rational images of the disk of
+degree at least two, under the univalence hypothesis of
+Shmalo~\cite[Theorem~1]{Shmalo}, the conclusion is finiteness for
+each period. No such finiteness is possible in general, as the ball
+shows. Here even the Taylor series at distinct impacts may have
+unrelated algebraic properties. Moreover, a single return can be flat without
+giving an open family for a general smooth map. Callis~\cite[Theorem~1]{Callis}
+constructs smooth strictly convex planar billiards with arbitrarily high finite
+orders of agreement. Our bound fixes the iterate before varying the table.
 
 The only specialized billiard theorem used as an external input is
 Glutsyuk's polynomial integrability theorem for complex
@@ -134,11 +154,13 @@ path may use a different mirror germ at every step.
 Consider any finite list of real formal hypersurface graphs. Start with the full \(2d-2\)
 parameters of a line near a prescribed oriented line, and choose transverse contacts on the
 graphs successively, using the implicit function theorem and reflecting the oriented line at
-each step. The reference contacts and lines must agree at the centers of substitution. Each jet
-belongs to its own graph, even if the same graph occurs more than once. We allow an affine
+each step. The reference contacts and lines must agree at the centers of substitution. Each occurrence
+uses the jet at its own contact, even on repeated visits to a graph. We allow an affine
 Euclidean isometry after the last reflection.
 
 If the resulting map on oriented lines is the identity as a formal series, its action is zero.
+
+\pagebreak
 For contact positions \(P_i\), incoming and outgoing unit vectors \(u_{i-1},u_i\), and final
 isometry \(X\mapsto OX+t\) the action in this statement is
 \[
@@ -159,8 +181,14 @@ be impossible.
 The same calculation applies to the line-return condition in Plakhov's
 invisibility problem (Section~\ref{sub:18:5}). The flow and dimension
 statements are proved in Sections~\ref{sub:18:3} and~\ref{sub:18:4}.
-Appendix~\ref{sec:A} gives a terminating procedure for finding an order bound
-for a fixed iterate and derives a quantitative estimate for near returns.
+Appendix~\ref{sec:A} gives a terminating procedure for the least uniform
+positive bound \(N_*(d,q)\) on the order of the first nonzero derivative.
+On compact subsets of the regular domain it distinguishes the
+\(O(\epsilon^{1/N_*(d,q)})\) measure of approximate returns from the
+\(O(\epsilon)\) volume bound for the \(\epsilon\)-neighborhood of the
+exact fixed set. The latter bound concerns one iterate. In the disk the
+union over all periods is dense, since the rotation angle varies
+continuously and strictly with the angle of incidence.
 
 \subsection*{Two kinds of dimension}
 
@@ -205,30 +233,35 @@ field of a long path. The argument addresses these two problems in one induction
 
 \subsection*{Outline of the proof}
 
+Call a word \emph{reduced} if adjacent reversible interchanges can no
+longer bring together two contacts that cancel or two powers of the same
+quadric that merge. The key result is Theorem~\ref{thm:reduced}. It concerns
+open paths. For example, if both lines bounding the first reflection were
+already known from the remaining path, their intersection would determine
+its contact. The theorem leaves a genuine choice at a reduced end. A
+quadric power requires a separate check because its bounding lines need
+not meet.
+
 \begin{enumerate}
-\item Pass at a density point to a formal identity with positive action. Work over the field of
-the initial line, adjoining the position and \emph{individual} derivatives of each mirror. A
-differential calculation gives a free incidence extension whenever the new position is
-transcendental. Describe the jet labels and the allowed symmetry interchanges.
-\item Specialize a free marking to a generic tangency. This makes it possible to compare
-dependent markings even if one of them acquires a pole. In particular a nonalgebraic marking
-finite over an earlier path is already rational over that path.
-\item For algebraic choices use the symmetric groups of the intersections. One-sheet descent,
-transfer of square classes and the norm of a quadric advance determine when a relation between
-the sign characters at the two ends of a path can survive. Separate cubic and quartic tests are
-needed for an accessible repetition. These arguments also work with regular transcendental
-steps.
-\item To prove that a nonalgebraic end on a reduced path is free, take a shortest failure and
-change the first intervening mark. The two copies of the first end obtained this way have a
-common field. They give either a transported subspace of marked covectors or a condition on two
-ordinary folds. Unipotence at grazing reduces the comparison to a \emph{single} reflection. The
-optical equation forces a symmetry interchange, apart from one exceptional plane or sphere
-calculation. A final differential-form argument excludes the logarithmic spiral which survives
-that calculation.
-\item At each length the nonalgebraic assertion uses the algebraic assertions only at shorter
-lengths. The algebraic assertions then use the free end result at the present length. Finally a
-return with nonzero action would recover a square root excluded by the line kernel theorem. The
-two end choices give another way to finish.
+\item Sections~\ref{sec:1}--\ref{sec:4} distinguish a free contact from one
+algebraic over the preceding path. For a nonalgebraic mirror the latter
+contact is already rational over that path. The proof moves to tangency,
+where two near roots of one incidence equation can be compared.
+\item Sections~\ref{sec:5}--\ref{sec:13} treat algebraic choices. Two end
+splitting fields can meet only if their sign characters agree over the
+middle. We follow this equality one letter at a time. The geometric tests
+force the first end past each intervening reflection. Repeated cubics and
+quartics require separate sign tests.
+\item In Sections~\ref{sec:14}--\ref{sec:17} a shortest failure of freeness
+gives two descriptions of the same field by its two nonalgebraic ends.
+Change the first intervening choice while fixing the right remainder.
+Near grazing the comparison is a power of one unipotent map. The resulting
+condition on a single reflection again allows an interchange. A closed
+one-form excludes the exceptional logarithmic spiral.
+\item Section~\ref{sec:18} orders these arguments by word length and
+recovers the dynamical results. Appendix~\ref{sec:A} passes from a formal
+obstruction to a computable bound, then tests which finite jets occur on
+actual tables.
 \end{enumerate}
 
 \paragraph{Conventions.} Subsections and equations are numbered within each section. Positions,
@@ -262,11 +295,12 @@ Near a given regular finite periodic trajectory, each hit and each outgoing vect
 smoothly on the initial state. At the two ends of a flight the derivative of a boundary defining
 function in the flight direction is nonzero. The implicit function theorem controls the two ends
 and the remaining compact subsegment is a positive distance from the boundary. This gives the
-first-hit assertion for nearby rays. If a fixed set has positive measure, on some such
-coordinate patch the difference between the return and the identity vanishes on a set of
-positive Lebesgue measure. At a density-one point every Taylor coefficient of the difference is
-zero. Indeed a lowest nonzero homogeneous term of a component has magnitude bounded below on an
-open cone of unit vectors, excluding the zero set on that cone at all sufficiently small radii.
+first-hit assertion for nearby rays. At a regular fixed point the incoming
+line before the chosen reflection is a coordinate on the section, by
+transversality and reversal of reflection. Thus an identity of Taylor
+series for the return would give an identity on the full space of oriented
+lines near this one. All subsequent arguments take place at this single
+orbit.
 
 \subsection{The optical action}\label{sub:1:2}
 
@@ -279,12 +313,10 @@ L=\sum_i\ell_i=\sum_i (u_{i-1}-u_i)\cdot P_i,\qquad
 dL=\sum_i(u_{i-1}-u_i)\cdot dP_i=0.
 \]
 The differential identity uses \(u_i\cdot du_i=0\). It also holds for a formal family and over
-the complex numbers with the complex bilinear Euclidean product and specified unit vectors. At a
-density point use the formal Taylor series above. The closing point and direction coincide to
-all orders, so the cyclic identities apply. Thus the formal length is a \emph{strictly positive
-constant} in the real case. A proof that such a constant is impossible for every regular formal
-family would suffice. Taylor flatness alone does not imply that the nearby orbits of the
-original smooth table close.
+the complex numbers with the complex bilinear Euclidean product and specified
+unit vectors. For a Taylor identity the closing point and direction agree
+to all orders, so the formal length is a constant, strictly positive at a
+physical orbit. The smooth return need not close at any nearby state.
 
 \subsection{Fields, orientation and individual data}\label{sub:1:3}
 
@@ -370,7 +402,7 @@ enlarged field. Changes of graph axes are also rational at the jet level by impl
 differentiation.
 
 \begin{proposition}[Dichotomy for a new impact]\label{prop:incidence}
-Let \(E\) be obtained from \(F\) by adjoining that next hit and all the individual derivatives
+Let \(E\) be obtained from \(F\) by adjoining the next hit and all the individual derivatives
 of its mirror. The two possibilities are as follows.
 
 \begin{enumerate}
@@ -781,7 +813,7 @@ moved to the end as in the algebraic argument. Thus it causes no extra incidence
 
 The following argument is local and does not use a curvature sign, an analyticity assumption or
 a finiteness assumption on the jet fields. It concerns an algebraic dependence of one contact
-over a path of mirrors. As everywhere here, a free adjunction of a nonalgebraic contact over a
+over a path of mirrors. A free adjunction of a nonalgebraic contact over a
 preceding field means that the single-contact incidence field and the preceding field have
 injective multiplication on their tensor product over the shared line field. The calculation of
 Section~\ref{sec:1} gives this when the new height is transcendental. In this case one first
@@ -1126,24 +1158,24 @@ For \(L=[a:b:c]\), put \(I=a^2+b^2\) and \(K_L=\mathbb C(L)\). Choosing the unit
 reflection the two adjacent lines and the contact give either unit direction from the other by a
 rational matrix. Thus the pullbacks of \([I]\) from both adjacent lines agree on incidence.
 
-For a nonlinear irreducible curve \(M\) of degree \(d\), the incidence field \(H=K_L(P)\),
-marking a single contact, has degree \(d\) and splitting group \(S_d\). Indeed the incidence is
+For a nonlinear irreducible curve \(M\) of degree \(e\), the incidence field \(H=K_L(P)\),
+marking a single contact, has degree \(e\) and splitting group \(S_e\). Indeed the incidence is
 a pencil bundle over the normalization and the ordered distinct-pair incidence is birational to
 the product of two normalizations by the chord construction. Thus the group is doubly
 transitive. Ordinary tangency gives a transposition by local branching, and its conjugates give
-all transpositions. See Section~\ref{sec:11} for the generic tangency argument and odd support
+all transpositions. See Section~\ref{sub:9:1} for the generic tangency argument and odd support
 of the sign class \(\delta_M\). This support contains the dual \(M^*\), and its other components
-are lines. Two distinct nonlinear curves have distinct duals by biduality. If \(d\ge3\), the
+are lines. Two distinct nonlinear curves have distinct duals by biduality. If \(e\ge3\), the
 dual has degree at least three since the dual of a conic is a conic.
 
 The field \(H\) is also \(K_{L'}(P)\) where \(L'=R_P L\) is the reflected line, by the
 involution at the marked contact. When another, \emph{distinct}, contact on the same curve is
-taken on \(L\), the remaining polynomial over \(H\) has splitting group \(S_{d-1}\) acting on
+taken on \(L\), the remaining polynomial over \(H\) has splitting group \(S_{e-1}\) acting on
 the other roots. Its sign class is still \(\delta_M(L)\) pulled back, since removing a rational
 root removes a square from the discriminant.
 
 \begin{lemma}[Plane transport]\label{lem:plane}
-Suppose \(d\ge3\). If \([f(L)]=[g(L')]\) in \(H\), then \([f],[g]\) are both zero or both \([I]\).
+Suppose \(e\ge3\). If \([f(L)]=[g(L')]\) in \(H\), then \([f],[g]\) are both zero or both \([I]\).
 \end{lemma}
 
 \begin{proof}
@@ -1160,9 +1192,9 @@ square classes identifies the two odd sets by reflection. The two isotropic dire
 invariant pair. Delete the two isotropic pencils from the union of the two plane supports and
 let \(J\) be the homogeneous product of the remaining components, each taken once. The
 restriction of its zero divisor to the pencil is invariant with multiplicities, including the
-possible double tangent root. For \(e=\deg J>0\),
+possible double tangent root. For \(h=\deg J>0\),
 \[
-J^2/I^e
+J^2/I^h
 \]
 is an invariant rational function on this pencil. Its transform has the same divisor, and the
 constant ratio is one by evaluating the leading term at the nonisotropic fixed tangent, where
@@ -1176,20 +1208,20 @@ integral is nonconstant on unit vectors since no factor of \(I\) divides \(J\). 
 Glutsyuk's theorem \cite[Definition~1.30 and Theorem~1.36]{GlutsyukIntegral}.
 
 A collection of complex holomorphic mirrors with a non-geodesic arc and such a polynomial
-integral is confocal, hence the arc lies in a conic. This contradicts \(d\ge3\). Therefore the
+integral is confocal, hence the arc lies in a conic. This contradicts \(e\ge3\). Therefore the
 only possible supports are contained in the pair of isotropic pencils. Their even total degree
 gives the two stated choices, and these remain distinct in \(H\), since a single sheet of
-\(S_d\) for \(d\ge3\) contains no quadratic subextension.
+\(S_e\) for \(e\ge3\) contains no quadratic subextension.
 \end{proof}
 
 \subsection{The action of an affine isometry}\label{sub:5:2}
 
 A reflection at \(P\) acts by the affine isometry of reflection in its tangent on points of the
 incident line, as well as on the direction. For any Euclidean isometry \(x\mapsto Ox+b\) taking
-direction \(u\) to \(u'=Ou\), keep the scalar \(u'\cdot b\). These scalars add under composition
-with the current directions. At a tangent reflection this scalar is \((u'-u)\cdot P\), the
-negative of the action used in Section~\ref{sec:1}. Thus it also keeps track of the action of a
-sequence with moving tangents.
+direction \(u\) to \(u'=Ou\), its action is \(-u'\cdot b\). Indeed
+\(u\cdot x-u'\cdot(Ox+b)=-u'\cdot b\), so the actions add by telescoping.
+A tangent reflection fixes \(P\) and thus contributes \((u-u')\cdot P\),
+as in Section~\ref{sec:1}. This also applies to moving tangents.
 
 Push all straight mirror reflections to the end by conjugating the intervening curves by fixed
 isometries. This preserves the action including the final isometry, by the pointwise identity of
@@ -1228,7 +1260,7 @@ Choose \(c_i\) given by the same power of the corresponding root, so that
 
 \subsubsection*{Two distinct sheets of the same polynomial}
 
-Suppose the group over \(K\) is \(S_d\), \(d\ge4\), and the field is a plane curve incidence as
+Suppose the group over \(K\) is \(S_e\), \(e\ge4\), and the field is a plane curve incidence as
 in Section~\ref{sub:5:1}, or a hypersurface incidence with the identical tangent valuation as
 detailed in Section~\ref{sub:12:2}. Suppose
 \begin{equation}\label{eq:5:4}
@@ -1240,12 +1272,12 @@ apply this when at least one has even order at the tangent section. For example 
 \(L\) or \(R_P L\) has even order there, since the tangent section is simply ramified over the
 dual and fixed by reflection. For a hypersurface in dimension \(d\ge 3\) the diagonal in the
 ordered product of two contacts has codimension \(d-1\ge 2\), so there is no height-one local
-ring at the diagonal itself; instead we use the valuation of the exceptional divisor of the
-blowup of the diagonal on the normalized ordered product. In local graph variables, writing the
+ring at the diagonal itself. Use the exceptional divisor of the
+blowup of the diagonal on the smooth locus of the ordered product. For a plane curve use the diagonal itself. In local graph variables, writing the
 second position increment as \(s v\) with one coordinate of \(v\) normalized, the chord
 approaches tangency to first order at generic direction by ordinary quadratic contact, and
 exchange of the two contacts induces \(s\mapsto -s\) while fixing the residue direction. The
-parity at the tangent section is therefore also the parity at this exceptional divisor.
+parity at the tangent section is therefore also the parity at the indicated divisor on the ordered pair space.
 
 Choose equivariant roots \(w_{ij}^2=a_i b_j\) for \(i\ne j\) in the splitting field, using
 \eqref{eq:5:4}. For \(r_{ij}=w_{ij}/w_{ji}\), the products \(r_{ij}r_{jk}r_{ki}\) are signs,
@@ -1262,7 +1294,7 @@ divided by \(H b_i b_j b_k\) is a square root of \(H\) in the splitting field. H
 
 If \([H]=0\), use equivariant roots \(u_{ij}^2=b_i b_j\). The order of \(b\) is even at the
 tangent section by the parity hypothesis and the equality of the two classes on one sheet. The
-ratio \(u_{ji}/u_{ij}\) is a sign. At the exceptional divisor of the blown-up ordered diagonal
+ratio \(u_{ji}/u_{ij}\) is a sign. At the diagonal valuation just described
 \(u\) has even valuation since its square has twice the order of \(b\), and exchange sends the
 transverse parameter \(s\) to \(-s\) while fixing the residue direction. The sign must be
 positive. Now \(u_{ij}/b_j\) has inverse under exchange and its triangle products are constant
@@ -1276,14 +1308,14 @@ If \([H]=\delta_M\), call the resulting condition on a one-sheet class \([b]\) t
 Here and below \(\delta_M\) denotes either a representative or the class as appropriate. This
 condition is unaffected by adding a class from \(K\), and holds also for \([a]\). No class from
 \(K\) can satisfy it since the stabilizer of the ordered pair contains a transposition. For
-\(d\ge5\) condition \eqref{eq:5:5} is impossible. Indeed take the equivariant roots
+\(e\ge5\) condition \eqref{eq:5:5} is impossible. Indeed take the equivariant roots
 \(u_{ij}^2=\delta_M b_i b_j\). On any three distinct indices we would have
 \[
 \left(\frac{u_{ij}u_{jk}u_{ki}}{\delta_M b_i b_j b_k}\right)^2=\delta_M.
 \]
 The transposition of two indices outside this triple fixes every entry on the left, including
 the quotient before squaring. It must negate every square root of the discriminant, a
-contradiction. For \(d=4\) the quartic assertion of Sections~\ref{sec:10}--\ref{sec:11} excludes
+contradiction. For \(e=4\) the quartic assertion of Sections~\ref{sec:10}--\ref{sec:11} excludes
 \eqref{eq:5:5} for the particular class \(\delta_M(R_P L)\). This particular exclusion, stable
 under adding any class in \(K\), will suffice. No general claim that \eqref{eq:5:5} is
 impossible for all quartic classes is needed.
@@ -1355,8 +1387,7 @@ In particular on each pencil
 \[
 I(P,u)= I(P,R_P u).
 \]
-Here \(R_P\) is orthogonal reflection in the tangent hyperplane, acting on vectors. Here \(I\)
-denotes the polynomial integral.
+Here \(R_P\) is orthogonal reflection in the tangent hyperplane, acting on vectors.
 
 We will show below when we can exclude an integral divisible by the tangent complex. If neither
 remaining support contains it, the two sections have the same degree by the pencil equality, and
@@ -2223,6 +2254,13 @@ nonisotropy and generic diagonalizability, not to require real bitangents. Denot
 tangent-line divisor of a mirror \(A\) by \(T_A\), its intersection sign class by \(\delta_A\),
 and the field of lines by \(K\).
 
+For nested strictly convex closed hypersurfaces in dimension at least three, commutation forces
+confocality by Glutsyuk~\cite{Commute}. Here the information available is
+a condition on the conormal to a family of lines. Flat directions of the
+second form allow a second mechanism, the rotations of
+Section~\ref{sub:2:3}. We must also keep track of the individual choices of
+intersection when changing the order.
+
 \begin{definition}[Interchangeable mirrors]\label{def:interchange}
 We call two distinct mirrors interchangeable if the two possible orders of reflection have a
 rational bijection of generic marked paths over the initial line, preserving the final oriented
@@ -3074,15 +3112,11 @@ residual splitting field. Then the intervening \(Q\) prevents the exception of a
 every later step. These are precisely the hypotheses of the one-sheet argument in
 Section~\ref{sub:5:3}, when the retained group has degree at least three.
 
-For its two-distinct-sheet argument we use the blowup exceptional-divisor valuation of the
-diagonal established in Section~\ref{sub:5:3} (where the diagonal in the product of two mirror
-hypersurfaces has codimension \(d-1\ge 2\) for \(d\ge 3\)): in local graph variables with second
-position increment \(s v\) and one coordinate of \(v\) normalized, generic direction gives
-ordinary contact with the chord approaching tangency to order one, and exchange sends
-\(s\mapsto -s\) while fixing the residual generic tangent data. Any class from either incident
-line has even valuation at the tangent section of the single-contact field by the simple fold
-and the reflection involution. The sign exception for \(e=4\) in that argument is excluded for
-the self-reflected sign, even after addition of a base class, by Section~\ref{sec:11}.
+For two distinct sheets use the diagonal valuation of
+Section~\ref{sub:5:3}. A class from either incident line has even order
+there by simple ramification and reflection. The only possible exception
+to descent has degree four. Proposition~\ref{prop:sign} excludes it for
+the self-reflected sign, even after adding a base class.
 
 \subsubsection*{A residual cubic calculation}
 
@@ -3445,7 +3479,7 @@ ray surface, since this surface is irreducible and finite over a dense chart of 
 Explicitly they are parameterized by a unit direction and signed offset, or by a unit
 great-circle normal. Therefore the integral is constant on the full fixed-speed shell of rays.
 
-Apply now the passive-coordinate argument of the last part of Section~\ref{sec:6}. Its starting
+Apply now the passive-coordinate argument of Section~\ref{sub:6:7}. Its starting
 invariances hold as rational identities on active incidence by dominance of the position and
 free pencil, so polynomial identities in passive data and in the frame rotations are valid in
 the formal setting. The last paragraph just supplied the needed constancy of the kernels of the
@@ -3761,7 +3795,7 @@ tangent of the nonalgebraic mirror \(A\), whose tangent ray is still generic in 
 so the full background \(E\) (including \(G\)) specializes regularly and can be discarded after
 descending algebraicity to \(E_0(J_A)\). Only afterward, in
 Sections~\ref{sub:15:2}--\ref{sub:15:3}, do we specialize an algebraic mirror \(M\) to ordinary
-grazing (which restricts the ray to a proper divisor); at that second grazing place only the
+grazing (which restricts the ray to a proper divisor). At that second grazing place only the
 two-mark algebraic field \(E_0=HH'\) and the descended finite extension are retained, without
 specializing the original background \(G\).
 
@@ -3989,7 +4023,7 @@ We describe a formal place of the two choices. Use a generic ordinary nonisotrop
 \(M\). For a quadratic power, choose its initial order and write \(n\ge1\) for its number of
 advances, so reversal of the root order gives its inverse. For any other step set \(n=1\).
 As noted in Section~\ref{sub:14:2}, when \(M\) is algebraic this grazing ray lies on a proper
-divisor of ray space; in that case descent to \(E_0=HH'\) has already been performed at a
+divisor of ray space. In that case descent to \(E_0=HH'\) has already been performed at a
 generic tangent of \(A\) (whose ray is generic), so at grazing of algebraic \(M\) only \(E_0\)
 and the descended finite extension are used, without specializing the original background \(G\).
 
@@ -4149,11 +4183,22 @@ Consequently \eqref{eq:15:4} expresses invariance of a single formal cotangent s
 nonzero covector in it is a multiple of \(dz\), by the different marked points. The chosen
 subspaces are rational in finitely many individual jets, generic at the center, and use the same
 rational rule on the identical graph germs. By unipotence it is invariant under \(T\) itself. In
-particular the \emph{single} reflection at \(M\) sends every input covector of \eqref{eq:15:2}
-to a rank-one covector on the output, and the output subspace marks the continued contact of the
-same graph. These are identities at the generic single incidence with a free \(A\) position, by
-the embeddings just proved. In Section~\ref{sec:16} we use the rank-one assertion on that
-incidence and, for a pencil argument, the equality of subbundles on the recentered germ.
+particular the \emph{single} reflection at \(M\) sends every nonzero input
+covector in \eqref{eq:14:2} to a rank-one covector. This holds on the
+generic incidence with a free \(A\) position, by the embeddings above.
+
+We shall also use what \eqref{eq:15:5} says at grazing itself. Let \(u_0\)
+be the unit tangent direction at \(P\), and \(n_P\) a unit normal. Then
+\begin{equation}\label{eq:grazing-orthogonality}
+ \xi\cdot n_P=0
+ \qquad(\xi\in W_{Q_0}\cap u_0^\perp).
+\end{equation}
+Indeed, vanishing of the \(dz\)-component of the symplectic dual says that
+the covector annihilates the characteristic. The latter turns the line
+about \(P\) with velocity proportional to \(n_P\). Evaluating at
+\(Q_0=P+\ell u_0\) gives a nonzero multiple of
+\(\ell\,\xi\cdot n_P\), with \(\ell\ne0\). The assertion for generic
+covectors extends to the whole subspace by linearity.
 
 \subsection{The finite-dimensional case with nonalgebraic first step}\label{sub:15:4}
 
@@ -4253,9 +4298,17 @@ The joint cover is a regular formal power series ring \(R\) in \(a,w\) and the r
 independent coordinates, over an enlarged coefficient field. Use the \(M\)-advance twice to
 construct \(L\) and \(L_+\) and the two marks of \(M\). The background \(G\) is transported by
 the middle ray \(L\), regular at the generic center. Thus the switched formula for \(Q'\) using
-\eqref{eq:15:2}, with \(Q\) the initial \(A\) point, is \emph{meromorphic in \(R\)}.
+\eqref{eq:15:2}, with \(Q\) the initial \(A\) point, gives a quotient of elements
+of \(R\). We check below that its denominator is nonzero in \(R\).
 
-Here is more detail on this last use of generic identities. At the joint center, for finite jet
+The distinction between two fields matters here. For instance
+\(\sqrt{a^2+w}=a+w/(2a)+\cdots\) exists over
+\(\mathbb C((a))[[w]]\), whereas \(a^2+w\) has odd valuation at its own
+prime in \(\mathbb C[[a,w]]\). We have to obtain the switched coordinate
+in \(\operatorname{Frac}R\) first. We shall use a completion only to check
+the equation it satisfies.
+
+Here is the dimension count behind the substitution. At the joint center, for finite jet
 truncations of dimensions \(h_A,h_M\) and a background subfield of dimension \(g\) including its
 ray, the specified initial data have dimension
 \[
@@ -4292,14 +4345,14 @@ k_1=\operatorname{Frac}(R/(\nu)),
 \]
 over the enlarged coefficient field \(\mathbb C'\). Choose a relative transcendence basis of
 \(G\) over the middle ray and a relative transcendence basis of the transverse \(A\) incidence
-over its own ray \(L_-\). Then:
+over its own ray \(L_-\). The following statements hold.
 \begin{enumerate}
 \item There is an embedding \(R\hookrightarrow k_1[[\nu]]\) fixing \(\theta\) and lifting the
-selected residue root \(a\);
+selected residue root \(a\).
 \item After restoring the parameter \(a\) on the divisor \(\nu=0\), the two chosen relative
 transcendence bases are jointly algebraically independent in \(k_1\) over the translated \(M\)
 tangent data, and remain jointly independent in \(k_1((\nu))\) over the field generated by the
-two nearby \(M\) contacts \(H,H'\);
+two nearby \(M\) contacts \(H,H'\).
 \item Consequently, the meromorphic coefficient identities of Section~\ref{sub:15:4} apply in
 \(k_1((\nu))\), including when the original rational expression in \eqref{eq:15:2} has a pole at
 the closed double-tangent center.
@@ -4331,9 +4384,19 @@ translated \(M\) tangent data in their coefficients, and the two-point calculati
 Section~\ref{sec:3} applies with that slope parameter and fixed marked point on \(L\). A
 nontrivial polynomial relation among the two relative bases over the two-contact field in
 \(k_1((\nu))\) would, at lowest \(\nu\)-order, contradict their joint independence in \(k_1\).
-The remaining algebraic identifications follow from the free product with \(G\) and the free
-input incidence, checked on finite subsets of jets and basis elements. Hence the Laurent
-identities of Section~\ref{sub:15:4} transfer to \(k_1((\nu))\).
+To make the substitution explicit, clear the denominators in a
+coordinate of \(Q'\) in \eqref{eq:15:2}, writing it as \(p/q\) in finitely
+many regular chart entries of \(H,H',G,J_A\). Evaluate these entries
+in \(R\) by the two near \(M\) solutions, the middle-ray translation
+and the selected \(A\) root, respectively. Composition with
+\(R\hookrightarrow k_1[[\nu]]\) gives exactly the Laurent calculation
+of Section~\ref{sub:15:4}. Indeed the residual choices there agree,
+and transport in \(\nu\) is unique by the simple-root and Taylor
+identities over \(k_1\). The independence just proved and the free
+products with \(G\) and the input incidence preserve every nonzero
+denominator on these sheets. Thus the image of \(q\) is nonzero in
+\(k_1((\nu))\), hence already in \(R\). Localization gives the desired
+coordinate in \(\operatorname{Frac}R\), with the asserted Laurent expansion.
 \end{proof}
 
 In this completion along \((w)=(\nu)\) with the other variables in the coefficient fraction
@@ -4356,19 +4419,19 @@ root after allowing algebraically closed coefficients. Integral closedness of \(
 D_A(L_+)=h^2,\qquad h\in R .
 \end{equation}
 
-At \(w=0\) this is \(a^2\). Thus \(h\) is a smooth parameter with \(h|_{w=0}=\pm a\). Its prime
-is not \(w=0\). Off \(aw=0\) the map to the output ray has invertible Jacobian since the input
-double covers are unramified and the two reflections on rays are symplectic. More precisely its
-Jacobian in these coordinates is \(aw\) times a unit, since the symplectic volume forms on input
-and output are units in the ray charts. If the prime \(h\) were different from \(a\), the
-pullback of the smooth coordinate \(D_A\) could not have a multiple zero along it. This follows
-by differentiating \eqref{eq:15:6} and using the Jacobian at that prime. Hence \(h\) is
-associated to \(a\). On the single cover selecting \(M\), the pullback of \(D_A\) under \(T^2\)
-vanishes on \(D_A=0\) and differs from \(D_A\) by a unit. This follows also by setting \(a=0\)
-and using the invertibility of \(T^2\) there. Unipotence from Section~\ref{sub:15:2} now gives
-this invariance for \(T\).
-
-Two consequences will be used.
+Write \(S=\mathbb C'[[\theta,\nu]]\) for the single \(M\) cover.
+The output ray uses only the two \(M\) steps, so \(D_A(L_+)\in S\).
+Write \(h=h_0+a h_1\) in the free \(S\)-basis \(1,a\) of \(R\).
+Modulo \(\nu\) we have \(h^2=a^2\) in the domain \(R/(\nu)\). Thus
+\(h\equiv\pm a\) there, and \(h_1\equiv\pm1\bmod\nu\) by the same
+basis. In particular \(h_1\) is a unit. Comparing coefficients of \(a\)
+in \eqref{eq:15:6} gives \(2h_0h_1=0\), so
+\[
+                D_A(L_+)=D_A(L_-)\,h_1^2 \quad\text{in }S .
+\]
+Thus \(T^2\) preserves the principal ideal of the \(A\)-tangency on the
+single cover. By the unipotence argument of Section~\ref{sub:15:2},
+\(T\) preserves it as well.
 
 \begin{itemize}
 \item The symplectic pairing of the conormals at the original double tangent is zero. This
@@ -4478,30 +4541,39 @@ v_{\mathrm{im}}=\frac{1}{b}(\alpha-\lambda S^{-1}\alpha).
 Inverses of \(S\) are on its image. For fixed generic \(v\) this gives only finitely many
 possibilities for the projective covector in this case.
 
-When \(r\ge2\) the secular equation, cleared of its distinct eigenvalue denominators, is
-irreducible in \((v,\lambda)\) over an algebraic closure of the position and shape data. Indeed
-for generic \(\lambda\) it is an affine quadric of homogenized rank \(r+1\ge3\), and no fiber
-factor in \(\lambda\) divides all coefficients. In diagonal coordinates with distinct nonzero
-eigenvalues \(s_i\) its degree in \(\lambda\) is the number of those distinct values. The
-equation is monic in \(\lambda\). It follows in particular that every branch at generic \(v\)
-has generic \((v,\lambda)\) on this hypersurface.
+We will need the dimension of the family of these covectors. The first
+equation in \eqref{eq:16:2} is a nontrivial rational equation in
+\(\lambda\), since its right side tends to zero at infinity. Once
+\(\lambda\) is chosen, \(\alpha/b=-(\lambda-S)^{-1}Sv\).
+Conversely, put \(\zeta=\alpha/b\). Then
+\[
+ \lambda=\frac{1+\zeta^2}{\zeta^t S^{-1}\zeta},
+ \qquad v_{\mathrm{im}}=\zeta-\lambda S^{-1}\zeta .
+\]
+The denominator is generically nonzero. Indeed
+\(v^t(\lambda-S)^{-1}Sv=1\) has simple roots at generic \(v\) away
+from its poles. To check this, clear the distinct nonzero eigenvalue
+denominators. At \(v=0\) the resulting monic polynomial has exactly
+those distinct eigenvalues as roots. The derivative of the rational
+function in \(\lambda\) at a root off the poles is
+\(-v^t(\lambda-S)^{-2}Sv=-\zeta^t S^{-1}\zeta\).
 
-The corresponding \([\alpha:b]\) fill the projectivization of
-\(\operatorname{im}S+\langle n\rangle\), by the inverse formulas \eqref{eq:16:2}, with kernel
-components of \(v\) free. In homogeneous hyperplane coordinates the hyperplanes through \(P\)
-with these normals form the projective tangent space \(\mathbb T_x\) of the actual Gauss image
-of \(M\), where \(x\) is its tangent hyperplane. Equivalently they are the annihilator of
-\(F_P\). For \(r=1\) the same filling assertion follows directly from \eqref{eq:16:1} since
-\(\alpha\) is in the one-dimensional image and \(b/\alpha\) in that direction varies with \(v\).
+Over the algebraic closure of the \(M\) data, \(v_{\mathrm{im}}\) has
+\(r\) independent coordinates. Thus each choice of \([\alpha:b]\)
+has transcendence degree \(r\) and fills the projectivization of
+\(\operatorname{im}S+\langle n\rangle\). The corresponding hyperplanes
+through \(P\) form the projective tangent space \(\mathbb T_x\) to the
+actual Gauss image of \(M\) at its tangent hyperplane \(x\). Their common
+annihilator is the homogeneous flat \(F_P\).
 
 \subsection{A subspace marking a transverse contact}\label{sub:16:1}
 
 This is the situation of Section~\ref{sub:15:3}. The full individual jets at \(P,Q\) are
 independent, and we have a real subspace \(W_Q\) of covectors of dimension at least two,
 containing \(N\), defined by the individual jet of \(A\). For every \(w\in W_Q\cap u^\perp\) the
-reflected conormal has rank one. Moreover the whole subspace of phase conormals is preserved by
-the single-step germ near grazing, with the new mark on the same recentered \(A\) graph. We show
-that \eqref{eq:2:2} holds in some order.
+reflected conormal has rank one. At the grazing place we have in addition
+\eqref{eq:grazing-orthogonality}. We show that \eqref{eq:2:2} holds in
+some order.
 
 Choose generic \(w\) in the indicated intersection. This is an irreducible linear choice, so the
 alternatives below are generic identities. The direction \(u\) is free over the \(M\) jet since
@@ -4594,83 +4666,30 @@ algebraic over the hypersurface field, by finiteness of the extension or the ini
 their algebraic equation normalized at that valuation. Take a representative \(\omega_0\) of
 this limiting plane. Since \(u\) is free, \(\omega_0 u\ne0\). Thus \(w\sim\omega_0 u\).
 
-If \(r\ge2\), this makes \(\lambda\) rational in \(v\) after constant extension, by
-\eqref{eq:16:1}. Irreducibility in \eqref{eq:16:2} forces only one distinct nonzero eigenvalue.
-Then \(\alpha\) is proportional to the image projection of \(v\). But \(\alpha=Cv+d_0\) for a
-fixed skew matrix \(C\) and a fixed vector \(d_0\), by using \(\omega_0 u\) itself.
-Proportionality for all generic \(v\) implies \(d_0=0\) by scaling and \(C\) is a scalar times
-the projection by linearity and rank at least two. This contradicts skewness and nonvanishing.
-The rank-one exception of this linear calculation is genuine.
+The plane represented by \(\omega_0\) is defined over the algebraic
+closure of the \(M\) data. Thus \([w]\) lies on a fixed projective line
+over that field. By the dimension calculation following \eqref{eq:16:2}
+this forces \(r=1\).
 
-If \(r=1\), for fixed \(Q\) the projective line of hyperplanes through \(Q\) with normal in
-\(W_Q\) meets the actual dual tangent line \(\mathbb T_x\) of \(M\) for every generic \(P\). The
-hyperplane with normal \(w\) belongs to both. Projection of the formal Gauss curve away from the
-fixed line thus has zero derivative wherever defined, so its image is a point. The span of the
-Gauss curve has projective dimension at most two. It is not a line, by the flat calculation
-\eqref{eq:2:1}, since then every contact would belong to one flat of dimension \(d-2\). Hence
-its span is a fixed projective plane, containing the indicated line for every \(Q\). This
-argument also follows by taking ratios of coordinates of \(x\) modulo the fixed line and using
-that the graph derivatives have only the ground constants. The span is defined over the original
-constants because the \(M\) and \(A\) jets were independent.
-
-The common plane gives a projection to a two-dimensional active space. In homogeneous
-coordinates take the quotient by the annihilator of that plane. If the annihilator is at
-infinity this is a Euclidean plane projection along passive directions. Otherwise translate a
-point of the common axis to the origin and use three orthogonal active coordinates up to scale,
-with the unit sphere as local cover of the projective plane. All tangent planes of the two
-mirrors are pulled back from this quotient.
-
-In the \(A\) case \(W_Q\) consists exactly of normals of hyperplanes through \(Q\) pulled back
-from the quotient. Both mirrors are locally pulled back from curves by the constant-rank
-calculation, since their tangent spaces contain the fibers' directions. Reflection projects to
-ordinary Euclidean or spherical reflection on the active lines. For the spherical projection
-this follows by reflecting the active three-coordinate plane of the line in the hyperplane of
-the cone through its contact. The projected \(M\) curve is not a line since the original mirror
-is nonlinear.
-
-The equality of subbundles on the single-step germ now implies that the active ray map takes
-pencils to pencils. Indeed vary the input ray through \(Q\). All variations annihilate its
-marked subspace, so the output variations annihilate the subspace with the transported mark. The
-velocity of that mark is perpendicular to the output normal of the \(A\) graph. It also pairs to
-zero with the transported pencil covector, since this covector is perpendicular to the output
-line. These two covectors span the output \(W\) by transversality.
-
-Thus the projected position is constant on the varying pencil. Every active pencil direction
-occurs generically, because the \(A\) position along the incident line is free over the \(M\)
-incidence, and the line projects projectively onto the active line. In detail, zero curvature in
-affine ray coordinates of the image of a pencil is a rational condition on the first two
-derivatives of the projected ray map and the center along the line. It holds for a free center,
-hence for all pencil directions.
-
-Such a local plane map is projective. Here are details applicable also to a formal germ. In
-affine coordinates let \(\Phi\) be the map of the two ray variables. Apply \((d\Phi)^{-1}\) to
-its second derivative. The resulting symmetric bilinear form sends each repeated vector to a
-multiple of that vector. Evaluating on two coordinate vectors and their sums with arbitrary
-coefficients gives
+Now use the ordinary grazing place of Section~\ref{sub:15:3}. Work with
+an unscaled chord direction, regular and nonzero at grazing. On the
+transverse incidence \eqref{eq:16:2} gives
 \[
-\Phi_{ij}=p_i\Phi_j+p_j\Phi_i .
+ W_Q\cap u^\perp\ \subset\ \operatorname{im}S+\langle n\rangle .
 \]
-Comparing the independent coefficients of \(\Phi_1,\Phi_2\) in
-\(\partial_2\Phi_{11}=\partial_1\Phi_{12}\) gives \(\partial_1 p_1=p_1^2\) and
-\(2\partial_2p_1-\partial_1p_2=p_1p_2\). Interchanging the indices therefore gives
-\(\partial_i p_j=p_ip_j\) throughout. A nonvanishing formal solution of \(\partial_i h=-p_i h\)
-exists by commutation and degree-by-degree integration. Both \(h\) and \(h\Phi\) have zero
-second derivatives, so the regular map is a projective transformation. Equivalently at the
-generic point its matrix can be recovered up to scale from \(\Phi,d\Phi,p\), and its entry
-ratios are killed by the ray derivations. This last description works on the ramified ray cover
-as well, by applying the calculation off its ramification divisor.
+This inclusion specializes. The \(M\) jet is still generic, so the right
+side has constant dimension two. On the left the kernel of evaluation
+on the direction stays a line because \(N\in W_Q\) is transverse even
+at the limit. Equivalently one can use a basis of \(W_Q\) and solve for
+the coefficient of \(N\) before taking residues. No denominator from
+the chart \(u=(v,1)\) occurs in the inclusion.
 
-In the present situation the projectivity is impossible because on the ordinary active grazing
-cover the line argument varies only in order two in the square-root parameter while its
-reflected line has a nonzero linear displacement by \eqref{eq:15:3}. A projectivity valid on the
-regular sheet would extend to the generic grazing point with regular projective value. More
-explicitly, the projective coefficients recovered up to scale at a regular point are constant
-under the ray derivatives, so in the formal fraction field at the grazing germ they are
-constants in the ray variables. Alternatively, continue the projective identities as series
-after clearing linear denominators. The active grazing is ordinary and has nonzero direction
-change, since the active tangent direction is generic and the active curvature is nonzero. This
-proves the impossibility and completes Section~\ref{sub:16:1}. The argument covers \(d=2\) as
-well, with no passive directions.
+At the limit \(u_0\) is tangent and \(u_0^t S u_0\ne0\). Thus the
+one-dimensional image of \(S\) is not perpendicular to \(u_0\), and
+the only line in the right side perpendicular to \(u_0\) is
+\(\langle n_P\rangle\). This contradicts
+\eqref{eq:grazing-orthogonality} since \(n_P^2=1\). It also covers the
+plane, where the shape operator already has rank one.
 
 \subsection{A single conormal at tangency}\label{sub:16:2}
 
@@ -4831,7 +4850,7 @@ extension in this calculation is harmless by the recentering rank criterion.
 \subsubsection*{Rank one}
 
 If \(r=1\), the fixed plane \(\Pi\) gives exactly the Euclidean or spherical active plane
-described in Section~\ref{sub:16:1}. Both mirrors descend to nonalgebraic curves there. A
+described in Section~\ref{sub:6:7}. Both mirrors descend to nonalgebraic curves there. A
 generic line projects isomorphically to its active line, so two distinct points on it have
 distinct projected points. On a shared generic tangent, the two ambient normals are parallel.
 For the Euclidean case both belong to the active two-space and are perpendicular to the active
@@ -5130,19 +5149,19 @@ reversible transports. Only adjacent pairs with distinct labels are interchanged
 subinterval in every such ordering of a reduced word is reduced. The number of letters counts a
 nonzero quadric power as one, regardless of the exponent.
 
+\pagebreak[4]
 \begin{theorem}[Reduced paths]\label{thm:reduced}
-For every reduced word, the following assertions hold in both directions.
+The following hold at either end of every reduced word.
 
 \begin{enumerate}
 \item Each nonalgebraic end contact is free over the field of the remaining path. That is, it
 adjoins its free incidence on the shared line, with transcendental position on that line.
-\item The four algebraic-choice and kernel assertions of Section~\ref{sub:12:2}, hold with the
+\item The four algebraic-choice and kernel assertions of Section~\ref{sub:12:2} hold with the
 conventions of Section~\ref{sub:13:4}.
 \end{enumerate}
 \end{theorem}
 
-These assertions concern open paths, without imposing that they close. An empty path has just
-its line field. For a single nonalgebraic mark the height is transcendental over the line field
+These assertions concern open paths, without imposing that they close. An empty path has just its line field. For a single nonalgebraic mark the height is transcendental over the line field
 by its free pencil and the nonalgebraicity of the individual position (see Section~\ref{sec:4}).
 The other single-step assertions are precisely the individual ones in the algebraic and free
 transfer arguments.
@@ -5173,11 +5192,11 @@ allows every ordering of the indicated interval by the allowed interchanges.
 \midrule
 Freeness of a nonalgebraic end &
 None &
-Shorter end assertions on the paths with one or both ends removed, and the two-choice comparison in Sections~\ref{sec:14}--\ref{sec:17} \\
+Shorter end assertions on the paths with one or both ends removed, and the comparison in Sections~\ref{sec:14}--\ref{sec:17} \\
 \addlinespace[3pt]
 Disjointness at two algebraic ends &
 None &
-Splitting for each individual end over the middle (length \(N-1\)); propagation, transfer, descent and retained splitting-field comparisons internal to the middle (length at most \(N-2\)) \\
+Splitting for each individual end over the middle (length \(N-1\)). Propagation, transfer, descent and retained splitting-field comparisons internal to the middle (length at most \(N-2\)) \\
 \addlinespace[3pt]
 Splitting at an algebraic end &
 Disjointness for the two ends &
@@ -5228,7 +5247,7 @@ conjugate of its marked choice over the field of \(U\). For a nonquadric of degr
 there are \(e\) or \(e-1\) choices according as there is no available repetition or there is
 one. For a power of a quadric there are two choices by reduction. They remain available when
 adjoining \(B\), since \(B\) is free over \(U\) by shorter assertion 1. Thus every hypothesis of
-Section~\ref{sub:15:1}, holds.
+Section~\ref{sub:15:1} holds.
 
 We give the exact division of cases in that argument.
 
@@ -5237,13 +5256,13 @@ We give the exact division of cases in that argument.
 algebraic-motion argument and descent in Section~\ref{sec:14} apply to the corresponding two
 copies of \(A\). If instead the individual jet field of \(A\) is infinite-dimensional, the
 relative differential argument there applies even for nonalgebraic \(M\). In either situation
-Section~\ref{sub:15:3}, gives the subspace condition for one reflection of \(M\).
-Section~\ref{sub:16:1}, forces interchangeability of \(A,M\).
+Section~\ref{sub:15:3} gives the subspace condition for one reflection of \(M\).
+Section~\ref{sub:16:1} forces interchangeability of \(A,M\).
 \item Otherwise the individual field of \(A\) has finite transcendence degree and \(M\) is
 nonalgebraic. Sections~\ref{sub:15:4}--\ref{sub:15:6} use the two near contacts on \(M\). If the
 generic tangent flags can be different, the two ordinary folds give the single-step conormal
 condition. If not, the coincident flag defines a rational hyperplane distribution preserved by
-the derivative of reflection. Section~\ref{sub:16:2}, gives interchangeability, except possibly
+the derivative of reflection. Section~\ref{sub:16:2} gives interchangeability, except possibly
 for the common active plane or sphere with a single tangent flag. Section~\ref{sec:17} excludes
 that possibility, including the logarithmic spiral case by switching the closed-form relation
 over the original right remainder.
@@ -5313,12 +5332,16 @@ odd tangent prime different from those isotropic directions, by a generic real t
 Section~\ref{sec:1}, a contradiction.
 \end{proof}
 
-\subsubsection*{A direct check from the two ends}
+\begin{corollary}[Identities on unoriented lines]\label{cor:unoriented}
+If a regular formal path followed by a fixed Euclidean isometry is the
+identity on unoriented lines, every reduction to a reduced word leaves
+the empty word and the identity isometry. Conversely, a reduction to
+this pair gives an identity on oriented lines with zero action.
+\end{corollary}
 
-The end assertions provide a separate way to see the last contradiction. In fact they imply that
-\emph{no nonempty reduced path followed by a fixed isometry can return the generic unoriented
-line identically}, regardless of its signed action. This checks the conclusion even without
-applying the input ray kernel at the final length.
+\begin{proof}
+The converse follows from preservation of the oriented line and action.
+For necessity we use only the two end assertions at the final length.
 
 Let \(D\) be the first letter, and let \(E\) be the field of the suffix. If the return is the
 original unoriented line, both lines bounding \(D\) belong to \(E\). The outgoing one is part of
@@ -5347,20 +5370,11 @@ power maps \((x,p)\) to \(((1-j)x+jp,-jx+(1+j)p)\), which is never the identity 
 
 Thus the reduced path would have to be empty. A fixed isometry preserving every generic line is
 the identity, since it fixes a generic point as the intersection of two such lines through it.
-Its action is zero.
-
-\subsubsection*{Conclusion on the section}
-
-By Section~\ref{sec:1}, a positive-measure set of regular periodic states for some fixed iterate
-would give a formal identity with \emph{strictly positive} action. We have excluded this in
-every dimension \(d\ge2\). Grazing states and their regular inverse images are null, and a
-countable union over all positive iterates preserves nullity. This proves the assertion on the
-collision section.
+\end{proof}
 
 \subsection{From the collision section to the flow}\label{sub:18:3}
 
-We also give the measure assertion for initial conditions in the interior with their unit
-directions. The collision section has finite measure by compactness of the smooth boundary and
+We first explain how the assertions on the collision section transfer to the unit interior flow. The collision section has finite measure by compactness of the smooth boundary and
 bounded covector fibers. The regular billiard map and its inverse preserve the canonical
 measure. Indeed with successive boundary points \(P,Q\), unit direction \(u\) along their chord
 and tangential covectors \(\eta_P,\eta_Q\) at the two collisions, one has
@@ -5386,24 +5400,22 @@ one additional parameter along the line. Boundedness ensures a backward line rea
 boundary. Thus section null sets suspend to null sets of interior states, by the product measure
 theorem and countable smooth charts. Every regular periodic flow trajectory (a periodic
 trajectory with a finite itinerary of transverse collisions in a period and no intervening
-boundary contact) crosses the section at a periodic state, proving the measure-zero, countable
-hypersurface, and Hausdorff dimension assertions for regular periodic flow trajectories. The
+boundary contact) crosses the section at a periodic state. The suspension of a smooth hypersurface of the section is locally a smooth
+hypersurface in the flow chart. Thus it suffices to prove the asserted cover on the section. The
 excluded grazing and finite-time collision-accumulation trajectories form a null exceptional set
-in phase space; no hypersurface cover or Hausdorff dimension bound is asserted for any
+in phase space. No hypersurface cover or Hausdorff dimension bound is asserted for any
 arbitrarily extended flow on that exceptional set. For the measure assertion at all nonzero
-speeds include the speed as one more positive scalar parameter; zero velocity is itself a null
+speeds include the speed as one more positive scalar parameter. Zero velocity is itself a null
 set.
 
 \subsection{Order of contact and dimension of the periodic set}\label{sub:18:4}
 
-The density-point argument can be dispensed with once one has the formal obstruction. In fact at
-\emph{every} regular fixed point of an iterate \(B^q\) of the collision map, the Taylor series
-of \(B^q-\mathrm{id}\) has some nonzero coefficient. Otherwise the Taylor identity on the
-section would give one on oriented lines of strictly positive action. The two coordinate
-descriptions are smoothly conjugate in a neighborhood of that state by transversality. This is
-the exclusion of an absolutely periodic regular trajectory of infinite order in the terminology
-of Safarov and Vassiliev~\cite{SV}, as formulated for the collision map in
-\cite[Conjecture~3]{Callis}. For an interior state of such a trajectory, a time return equal to
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:periodic}]
+At a regular fixed point of \(B^q\), an identity of Taylor series would
+give an oriented line identity by Section~\ref{sub:1:1}. At the center,
+\(\mathcal A=\sum_i\ell_i>0\), contradicting Theorem~\ref{thm:formal}.
+This applies also when the itinerary traverses a shorter orbit several
+times. For an interior state of such a trajectory, a time return equal to
 the identity to all orders would also give the collision-map identity by projecting along the
 flow in a regular flight chart. Nothing in the argument bounds the order uniformly in the
 period. Theorem~1 of \cite{Callis} gives arbitrarily high finite orders.
@@ -5416,7 +5428,8 @@ belongs to
 \[
 \{\partial^\beta g=0,\quad \partial_i\partial^\beta g\ne0\},
 \]
-a smooth hypersurface of the chart. All the choices form a countable family. Thus the Hausdorff
+a smooth hypersurface of the chart. The family is countable even after taking the union over
+\(q\). Each hypersurface is Liouville null, as is its suspension. Thus the Hausdorff
 dimension of the regular periodic set is at most \(2d-3\) on the collision section and at most
 \(2d-2\) on the unit interior phase space by the flight charts.
 
@@ -5427,13 +5440,15 @@ direct substitution. At \(\phi=\pi/3\) all these states have period three. The f
 dimension \((d-1)+(d-2)=2d-3\), and its flow suspension has one more dimension. The derivative
 of the position after three steps with respect to \(\phi\), at that value with the initial frame
 fixed, is \(6t\).
+\end{proof}
 
-\subsection{A check on the action for paths that return to their line}\label{sub:18:5}
+\subsection{Exterior rays returning to their line}\label{sub:18:5}
 
 The same formal obstruction applies to regular rays that suffer a positive finite number of
 specular reflections and then travel on the same oriented line as before the first reflection.
-This is the ray condition in Plakhov's invisibility question as formulated by Glutsyuk
-\cite[\S5.4, Definition~5.23 in the arXiv text]{GlutsyukFour}. Here consider smooth pieces,
+This is the line condition in Plakhov's invisibility question as formulated by Glutsyuk
+\cite[\S5.4, Definition~5.23 in the arXiv text]{GlutsyukFour}.
+Invisibility further requires escape after the last hit. We allow smooth pieces,
 distinct successive hits and ordinary positive flights between them, without imposing that the
 ray has returned to its initial location at a positive time. Even locally on an assigned
 sequence of smooth pieces, the set of such rays is null in oriented line space.
@@ -5451,26 +5466,29 @@ cyclic action of Section~\ref{sec:1}. A return with identity Taylor series is th
 excluded, and the same countable hypersurface argument applies. This uses measure on all
 oriented lines, so it gives no obstruction on a single prescribed direction.
 
+\clearpage
 \appendix
 \refstepcounter{section}\label{sec:A}
-\section*{Appendix \thesection.\enspace An order bound uniform in the table}
-\addcontentsline{toc}{section}{Appendix \thesection.\enspace An order bound uniform in the table}
+\section*{Appendix \thesection.\enspace Uniform and optimal orders of return}
+\addcontentsline{toc}{section}{Appendix \thesection. Uniform and optimal orders of return}
 
-The following consequence uses the formal obstruction independently of the proof of the field assertions.
+Only Theorem~\ref{thm:formal} is needed from the field argument.
 
 \begin{theorem}[Uniform finite order]\label{thm:uniform}
-For every \(d\ge2\) and \(q\ge1\) there is a \emph{computable integer} \(N(d,q)\) such that at
-every regular fixed point of the \(q\)-th iterate, some derivative of the return minus the
-identity of order between 1 and \(N(d,q)\) is nonzero. The bound is uniform over tables. The
-algorithm below specifies this integer by a terminating search. It gives no numerical growth
-estimate and asserts no bound independent of \(q\).
+For \(d\ge2,\ q\ge1\), let \(N_*(d,q)\) be the least positive integer
+bounding the order of vanishing of \(B^q-\mathrm{id}\) at all its regular
+zeros on all bounded smooth Euclidean tables in dimension \(d\).
+Then \(N_*(d,q)\) exists and is computable. The same bound works for
+\(C^{N_*(d,q)+1}\) boundaries. In particular the fixed set is null at
+this regularity. No growth estimate in \(q\) is asserted.
 \end{theorem}
 
 The argument uses the differential equations for a polygon of contacts. Compare Glutsyuk and
-Kudryashov~\cite[\S2]{GK} for the description by a distribution with rank conditions. The point
-here is to control \emph{individual jets}, whose centers may vary or degenerate completely as
+Kudryashov~\cite[\S2]{GK} for the description by a distribution with rank conditions. We must control \emph{individual jets}, whose centers may vary or degenerate completely as
 the order increases. A compactness argument on the real geometric configurations alone would not
-suffice.
+suffice. We first obtain an upper bound \(N(d,q)\) allowing independent
+contacts. A separate realization argument then gives the least bound
+\(N_*(d,q)\), including itineraries that visit the same point more than once.
 
 \subsection{The finite test}\label{sub:A:1}
 
@@ -5515,7 +5533,7 @@ and the final direction agrees with \(u_0\) through that order. The rank asserti
 transverse incidence and reversibility. The same construction requires only a \(C^{j+1}\)
 boundary along the orbit, since each reflected ray then depends \(C^j\)-smoothly on the input.
 
-In contrast, a simultaneous solution by real formal series is impossible. At each position take
+A simultaneous solution by real formal series is impossible. At each position take
 \(m\) independent coordinates of \(P_i\) and complete them to formal parameters by the inverse
 function theorem. Since the differential of \(P_i\) has rank at most \(m\) by the normal
 equation, its remaining coordinate depends only on the selected \(m\) coordinates. This gives a
@@ -5595,7 +5613,7 @@ with ordinary coordinate derivatives there. It preserves every differential equa
 particular the procedure does not require mapping the entire ordered field into the reals.
 \end{proof}
 
-\subsection{Termination and consequences}\label{sub:A:3}
+\subsection{Termination and a variant for signed paths}\label{sub:A:3}
 
 Suppose arbitrarily large \(j\) admit solutions of \(T_j(d,q)\). Take a sequence of such
 solutions with orders tending to infinity and pad the higher coefficients by zeros. Pass to a
@@ -5621,51 +5639,486 @@ Consequently the following algorithm terminates for every input. Test
 fields. Return the first infeasible index as \(N(d,q)\). The algorithm concerns a finite list of
 coefficients at each stage. No assertion of practical running time is made. This establishes the
 uniform order claim, and for this particular iterate even \(C^{N(d,q)+1}\) regularity suffices
-for the null assertion.
+for the null assertion. Since this argument uses only the visited smooth pieces, it
+also excludes a positive-measure family of regular \(q\)-gons on
+\(C^{N(d,q)+1}\) pieces. This gives the billiard implication in
+\cite[Conjecture~5]{GK} at that regularity, without a general analytic
+realization theorem for distributions.
 
-There is also a local quantitative consequence. On any compact subset of the regular domain of
+The same argument gives an order bound for an arbitrary transverse
+\(q\)-reflection path followed by an isometry, at an oriented line return
+with nonzero action. Include a constant orthogonal matrix \(O\) and a
+constant vector \(t\) among the unknowns, replace the two closing
+conditions by
+\[
+ Ou_q=u_0,\qquad P_1-(OP_q+t)=\ell_q u_0,
+\]
+and replace positivity of the individual flights by
+\(\sum_i\ell_i\ne0\) at the center. Keep all the rank and normal tests.
+The closing scalar is signed. The sum is exactly the action by telescoping.
+The derivatives of \(O,t\) are zero, a condition preserved by the Taylor
+homomorphism. Thus the modified search terminates by Theorem~\ref{thm:formal}.
+It applies, in particular, to the line returns in Section~\ref{sub:18:5}.
+
+\subsection{Which finite jets occur on a table?}\label{sub:realization}
+
+Fix \(j\ge1\). We now test agreement through order \(j\) on an actual
+table. The test \(T_j\) was only necessary. In particular it neither
+identifies the jets at repeated vertices nor tests for an earlier hit.
+
+Choose a partition of the \(q\) visits into distinct vertices. Use a point
+and an orthonormal frame at each vertex, with last vector the inward normal.
+In that frame assign a polynomial graph of degree at most \(j+1\), with
+zero value and gradient at the origin. Every visit in a block uses the
+same graph. Impose the following conditions.
+\begin{enumerate}
+\item Consecutive vertices, including the last and first, are distinct.
+Every open edge misses all the vertices. Use positive lengths and unit
+directions along the edges, and impose specular reflection, with strictly
+negative incoming and strictly positive outgoing normal component at
+each visit.
+\item Compose the chosen transverse intersection and reflection branches
+through degree \(j\) in the initial oriented line coordinates. Require
+the output line with its orientation to agree through that degree.
+\end{enumerate}
+This is a finite real decision problem. Excluding an intervening vertex
+uses only a scalar segment parameter. For the second test use the line
+chart of Section~\ref{sub:1:4} at the first edge, choosing a nonzero
+direction component. At each encounter the constant intersection is
+prescribed. Each successive homogeneous part of the intersection
+parameter solves a linear equation with coefficient the nonzero normal
+component. The reflected vector uses the gradient of the graph through
+order \(j\). All divisions are by units, and one may keep the unit
+direction by choosing the initial normalization with its prescribed
+sign. Equivalently one can compare the normalized final direction and
+line intercept directly. Thus quantifier elimination applies to each
+of finitely many partitions and charts.
+
+Conversely these data are realizable. Around the distinct vertices take
+disjoint small balls missing all nonincident edges. At a vertex, in the
+chosen coordinates \((X,z)\), each incident half-edge pointing away
+from it satisfies \(z\ge c|(X,z)|\) for some common \(c>0\).
+Put a small closed round obstacle below the tangent plane, tangent at
+the vertex and contained in the ball. On its upper cap replace the
+height near zero by the prescribed polynomial, using a smooth cutoff
+to interpolate to the original cap. Both heights are \(O(|X|^2)\)
+for the fixed obstacle, so a sufficiently small modification stays
+below all incident half-edges except at the vertex. It also stays
+above the lower cap and agrees with the original sphere off a smaller
+patch. The obstacle is still a smooth closed ball up to diffeomorphism.
+Remove all these obstacles from a large open ball enclosing them and
+the polygon. The remainder is connected for \(d\ge2\), and all the
+prescribed edges are first flights. Transversality and compactness of
+their middle portions give the same local branches for nearby rays.
+This proves sufficiency even for self-intersecting itineraries.
+
+Return the first \(j\) for which the test fails for every partition.
+It occurs by \(N(d,q)\). Failure means every regular return differs
+from the identity by that order, and every smaller successful test
+gives a genuine counterexample to a smaller bound. Necessity uses only
+\(C^{j+1}\) regularity. This proves Theorem~\ref{thm:uniform}. The
+convention of a positive bound gives \(N_*(d,1)=1\) vacuously.
+
+\subsection{Exact orders for short returns}\label{sub:short}
+
+\begin{proposition}\label{prop:short}
+For every \(d\ge2\) we have \(N_*(d,2)=1\) and \(N_*(d,3)=2\).
+In the plane, order three occurs at an orbit of least period four.
+\end{proposition}
+
+\begin{proof}
+For a variation of a unit ray at a point \(P\) write
+\((Y,V)=(\operatorname{pr}_{u^\perp}\delta P,\delta u)\).
+A flight of length \(x\) sends this pair to \((Y+xV,V)\).
+At a contact with inward normal \(n\) let \(R\) denote tangent reflection
+on vectors, and write \(\sigma=-n\cdot u_-=n\cdot u_+>0\).
+Reflection sends the pair to
+\[
+                 (RY,RV+KRY),
+\quad
+ \langle K\operatorname{pr}_{u_+^\perp}X,
+             \operatorname{pr}_{u_+^\perp}X'\rangle
+       =2\sigma\langle d_X n,X'\rangle
+\]
+for tangent vectors \(X,X'\) at the impact. Indeed the point variation
+is tangent, its two projections are related by \(R\), and differentiating
+\(u_+=Ru_-\) contributes
+\(2\sigma d_Xn-2(u_-\cdot d_X n)n\) besides \(RV\).
+The contribution is perpendicular to \(u_+\), which gives the displayed
+pairing. Projection of the tangent space is invertible by transversality.
+
+Unfold by transporting the perpendicular spaces back by the successive
+reflections. In these coordinates the reflection adds \(KY\) to the
+second entry, with \(K\) transported to the initial space. On a two-bounce
+orbit the reflections have the same linear part. Start with \((0,V)\),
+\(V\ne0\), along a flight of length \(x\). If the return derivative
+were the identity, the first entry at the opposite contact would be
+\(xV\) by forward flight and \(-xV\) by backward flight, a contradiction.
+
+Now take a triangle with consecutive side lengths \(x,y,z\), perimeter
+\(L\), and middle vertex between sides \(x,y\). It is noncollinear by
+transversality and positive travel. The product of its three linear
+reflections fixes the first direction. It acts by \(-1\) on the line
+perpendicular to that direction in the triangle plane and by \(+1\)
+on the orthogonal complement of the plane. Denote this involution on
+the perpendicular space by \(H\). If the return derivative is the
+identity, the unfolded variation starting at \((0,V)\) must end at
+\((0,HV)\). At the third vertex, propagation from the two ends gives
+\[
+        (x+y)V+xyK V=-zHV,\qquad
+        K=-\frac{(x+y)\mathrm{Id}+zH}{xy}.
+\]
+Here \(K\) belongs to the middle vertex. On the in-plane line its
+eigenvalue is \(-2\kappa/\sigma\), where
+\(\kappa=-\langle d_e n,e\rangle\) for a unit in-plane tangent \(e\),
+since the projection of \(e\) has length \(\sigma\). As
+\(4xy\sigma^2=(x+y-z)L\), we recover the planar relation of
+Wojtkowski~\cite[\S4]{Wojtkowski} and
+Merenkov--Zharnitsky~\cite[Proposition~4.1]{MZ},
+\begin{equation}\label{eq:triangle}
+                        \kappa L=2\sigma^3 .
+\end{equation}
+
+If the return agreed through order two, \eqref{eq:triangle} would hold
+to first order in \emph{every} variation. To justify this without a
+family of periodic triangles, work modulo \(s^2\) along any smooth
+variation of the initial state. The three flights close modulo \(s^2\),
+and the derivative of the return is the identity modulo \(s^2\), by
+the second-order hypothesis. The same holds at each cyclic starting
+vertex by local conjugacy. The preceding linear calculation thus holds
+over \(\mathbb R[s]/(s^2)\). The triangle plane is spanned by the first
+two edges, whose Gram determinant is a unit, and each normal lies in it
+by reflection, so the orthogonal decompositions used there still apply.
+
+Keep the middle vertex fixed and vary the outgoing direction within
+the original triangle plane. The incoming direction there is its fixed
+reflection to first order. These two directions span the same plane,
+so the normal curvature has zero variation. The perimeter is stationary
+by the reflection law, whereas \(\sigma\) has nonzero derivative under
+unit angular variation since incidence is neither normal nor grazing.
+This contradicts \eqref{eq:triangle}.
+
+For sharpness take an equilateral triangle of side one. At each vertex
+prescribe \(K=-1\) in the triangle plane and \(K=-3\) on its orthogonal
+complement, with no mixed terms. The pairing above prescribes a symmetric
+second form, realized by Section~\ref{sub:realization}. The unfolded
+one-step matrix on each component is
+\(\left(\begin{smallmatrix}1&1\\ c&1+c\end{smallmatrix}\right)\).
+Its cube is \(-\mathrm{Id}\) for \(c=-1\) and \(\mathrm{Id}\) for
+\(c=-3\). Refolding gives the identity derivative.
+
+Finally let \(J\) be a quarter turn and \(e_i=J^i(1,1)\). At the vertices
+of a square use the arcs
+\(P_i(t)=(1-t^2/4)e_i+tJe_i\), with the inward side facing the center.
+For consecutive parameters \(a,b\) the next one is
+\[
+             -a+\tfrac12 b(a^2-b^2)+O(|(a,b)|^4).
+\]
+Indeed, with \(T=P_i'(b)\) and \(v=P_i(b)-P_{i-1}(a)\), the determinant
+of \(P_{i+1}(s)-P_i(b)\) and \(2(v\cdot T)T-T^2v\) has
+\(s\)-derivative \(-4\) at zero and value
+\(2b(a^2-b^2)+O(|(a,b)|^4)\) at \(s=-a\).
+Four steps give displacement
+\((b,a)(b^2-a^2)+O(|(a,b)|^4)\) in these chord coordinates.
+The realization above applies to the arcs. The four vertices are distinct.
+\end{proof}
+
+\subsection{A two-bounce orbit traversed twice}\label{sub:double}
+
+The order for a multiple can be much higher than for the least period.
+For four reflections on a two-bounce orbit the same two boundary jets
+are used twice. Pairing the two visits to each graph reveals a dependence
+on the dimension. Related calculations of planar twist coefficients
+appear in Jin and Zhang~\cite{JZ}. Here the return derivative we need
+to study is the identity and we impose no parity on either graph.
+
+\begin{proposition}\label{prop:double}
+Among two-bounce orbits in dimension \(d\), the largest possible order of
+\(B^4-\mathrm{id}\) is
+\[
+             m_d=\begin{cases}
+                 7& d=2,\\
+                 5& d=3,\\
+                 3& d\ge4 .
+             \end{cases}
+\]
+In particular \(N_*(d,4j)\ge m_d\) for every \(j\ge1\).
+\end{proposition}
+
+\begin{proof}
+Put \(n=d-1\). Scale the chord to length one and use graphs
+\((x,f(x))\) and \((y,1-g(y))\), with \(x,y\in\mathbb R^n\) and
+\(f,g\) vanishing through degree one. Subscripts on \(f,g\) denote
+homogeneous parts. Write
+\[
+ V(x,y)=\sqrt{(1-f(x)-g(y))^2+|x-y|^2}.
+\]
+In cyclic order use parameters \(x_0=X+a,\ y_1=Y+b,\ x_2=X-a,\ y_3=Y-b\).
+Every pair consisting of a lower and an upper vertex is joined once.
+The quarter perimeter
+\[
+ \Phi=\tfrac14\sum_{\delta,\eta=\pm1}V(X+\delta a,Y+\eta b)
+\]
+is therefore even in \(a\) and in \(b\) separately.
+
+\emph{Eliminating the centers.}
+For given \(x_0,y_1\) the next two hits solve the stationary equations
+at \(y_1,x_2\) successively, since \(V_{xy}(0,0)=-I\). Stationarity is
+the reflection law on the branch under consideration. The equations
+at \(y_3,x_0\) then hold through order \(k\) exactly when the next two
+parameters agree with \(x_0,y_1\) through that order, by the same
+successive implicit solutions. Thus identity through order \(k\) is
+equivalent to solving all four equations through that order with
+\(x_0,y_1\) free.
+
+If the derivative is the identity, the Hessian has nullity at least
+\(2n\). Put \(D=I-f''(0),\ E=I-g''(0)\). In \(X,Y,a,b\) its blocks are
+\[
+               \begin{pmatrix}D&-I\\-I&E\end{pmatrix},\quad D,\quad E .
+\]
+The nullity of the first is \(\dim\ker(ED-I)\), at most the smaller
+of the ranks of \(D,E\). Hence \(D=E=0\).
+
+Now \(\Phi_X=\Phi_Y=0\) uniquely determine \(X,Y\) as series of order
+at least two in \(a,b\). Write \(\Psi(a,b)\) for the value there.
+The remaining equations are precisely \(\nabla\Psi=0\). Elimination
+works modulo any prescribed degree by invertibility of the center block.
+The free parameters \(x_0,y_1\) have linear parts \(a,b\) on this solution.
+Thus a first nonconstant term of degree \(2j\) in \(\Psi\) gives return
+order \(2j-1\). Only even degrees occur.
+
+\emph{The fourth-order test.}
+Give \(X,Y\) weight two and \(a,b\) weight one. Put \(p=f_3,\ r=g_3\).
+The weight-four part of \(\Phi\) is
+\[
+\begin{aligned}
+  &-X\cdot Y-\nabla p(a)\cdot X-\nabla r(b)\cdot Y\\
+  &\quad +|a|^4/8-f_4(a)+|b|^4/8-g_4(b)
+             + |a|^2|b|^2/4-(a\cdot b)^2/2 .
+\end{aligned}
+\]
+Indeed the terms of degrees two and three in \(V\) are
+\(-x\cdot y\) and \(-p(x)-r(y)\), and squaring \(V\) gives the last
+line after averaging. The leading center terms are
+\(U=-\nabla r(b),\, W=-\nabla p(a)\). Hence the quartic in \(\Psi\)
+vanishes precisely when \(f_4(x)=g_4(x)=|x|^4/8\) and
+\begin{equation}\label{eq:cubic-pair}
+ \nabla p(a)\cdot\nabla r(b)=(a\cdot b)^2/2-|a|^2|b|^2/4 .
+\end{equation}
+As a pairing of symmetric matrices \(aa^t,bb^t\), the left side has
+rank at most \(n\). The right side corresponds under the trace pairing
+to \(H\mapsto H/2-(\operatorname{tr} H)I/4\), since rank-one squares span.
+Its eigenvalues on traceless and scalar matrices are \(1/2\) and
+\((2-n)/4\), respectively. For \(n\ge3\) it has rank \(n(n+1)/2>n\). This proves
+the upper bound in those dimensions. Taking \(f=g=|x|^2/2\) gives
+order three.
+
+\emph{Two transverse variables.}
+For \(n=2\) the right side of \eqref{eq:cubic-pair} has rank two.
+The values of each gradient must span \(\mathbb R^2\) as their arguments vary.
+Averaging over the unit circle in \(b\) gives
+\(\operatorname{avg}\nabla r(b)=0\). The quartic can indeed vanish.
+Take \(p(x)=r(x)=(x_1^3-3x_1x_2^2)/6\) and the stated fourth parts.
+
+To see why the next term survives, the degree-six part of \(\Psi\)
+can be computed at \(X=U,\ Y=W\) since the weight-four part is
+stationary there. With \(L=|x|^2+|y|^2,\ Z=x\cdot y\), the next terms
+of \(V\), obtained by squaring, are
+\[
+\begin{aligned}
+ V_4&=|x|^2|y|^2/4-Z^2/2,\\
+ V_5&=-f_5(x)-g_5(y)+(L/2-Z)(p(x)+r(y)),\\
+ V_6&=-f_6(x)-g_6(y)+L(|x|^4+|y|^4)/16+ZV_4 .
+\end{aligned}
+\]
+In bidegree \((4,2)\) in \(a,b\) the result is
+\[
+ \frac{|a|^4|b|^2}{16}
+ +\nabla_a\big(-f_5(a)+|a|^2p(a)/2\big)\cdot U
+ +\frac{|a|^2}{2}\nabla r(b)\cdot W .
+\]
+Indeed \(V_3,V_4\) contribute only bidegrees \((6,0),(0,6)\) after averaging at this weight. The two gradient terms are the surviving linear center
+corrections from \(V_5\), and \(ZV_4\) is odd in each variable.
+Averaging in \(b\) on the unit circle leaves \(|a|^4/16\), proving
+the sharp bound five.
+
+\emph{One transverse variable.}
+Now use \(f_i,g_i\) for scalar coefficients. Write \(A=a^2,\ C=b^2\),
+\(t=6f_3,\ u=6g_3\). Vanishing of the quartic requires
+\[
+          f_4=g_4=1/8,\qquad tu=1,\qquad U=-uC/2,\quad W=-tA/2 .
+\]
+For clarity put \(\Phi_{[j]}\) for the part of degree \(j\) in
+\(X,Y,A,C\), thus of weight \(2j\). Write \(v_{ij}=[x^iy^j]V\).
+Starting with \(v_{00}=1\), twice each subsequent coefficient is the
+corresponding coefficient in \(V^2\) minus the convolution of earlier
+positive-degree terms. In \(\Phi\) the replacement for \(x^iy^j\) is
+\begin{equation}\label{eq:mean}
+ \sum_{2h\le i,\,2s\le j}\binom{i}{2h}\binom{j}{2s}
+ X^{i-2h}Y^{j-2s} A^h C^s .
+\end{equation}
+
+Since \(\Phi_{[2]}\) is stationary at \((U,W)\), the cubic part in \(A,C\) of \(\Psi\) is \(\Phi_{[3]}(U,W,A,C)\). Its coefficients at \(A^3,A^2C\)
+from \eqref{eq:mean} are
+\[
+ \tfrac1{16}+\tfrac{t^2}{24}-f_6,\qquad
+ \frac{120f_5-13t}{48t}.
+\]
+The other two follow by exchanging \(A,C\), \(f,g\) and \(t,u\). For
+example the contributions to \(A^2C\) are \(-1/8\) from \(v_{23}\),
+\(5(f_5-t/12)/(2t)\) from \(v_{50}\) and \(1/16\) from \(v_{42}\).
+For the cubic to vanish we must therefore take
+\[
+ f_5=13t/120,\qquad f_6=1/16+t^2/24,\qquad
+ g_5=13u/120,\qquad g_6=1/16+u^2/24 .
+\]
+
+It suffices to compute \emph{one} mixed coefficient at the next order.
+The corrections of degree two in \(A,C\) are \(X_2=\partial_Y\Phi_{[3]}\)
+and \(Y_2=\partial_X\Phi_{[3]}\) at \((U,W,A,C)\). Using \eqref{eq:mean} gives
+\[
+ X_2=-tA^2/24+uAC/4-uC^2/8,\qquad
+ Y_2=-tA^2/8+tAC/4-uC^2/24.
+\]
+The part of \(\Psi\) of degree four in \(A,C\) is \(\Phi_{[4]}(U,W,A,C)+X_2Y_2\).
+The center correction contributes \(-X_2Y_2\) in \(\Phi_{[2]}\) and
+\(2X_2Y_2\) in \(\Phi_{[3]}\). For \(\Phi_{[4]}\) the contributions to
+\(A^2C^2\), in rows \(h=0,1,2\) and columns \(s=0,1,2\) of \eqref{eq:mean},
+are
+\[
+\begin{pmatrix}
+ -1/64&1/8&-5/32\\
+ 1/8&-9/16&37/96\\
+ -5/32&37/96&-185/576
+\end{pmatrix}.
+\]
+Indeed the required indices are \(i=2h+2-s,\ j=2s+2-h\), so no
+coefficient of either graph beyond degree six enters. The sum is
+\(-55/288\). Adding \(23/288\) from \(X_2Y_2\) gives
+\[
+                         [A^2C^2]\Psi=-1/9 .
+\]
+Thus the order cannot exceed seven. For equality take \(t=u=1\) and
+the degree-six polynomials just obtained. All the graph pairs above are realized
+by Section~\ref{sub:realization}. Iteration multiplies the leading
+nonzero displacement of a map tangent to the identity by the number
+of iterates. This proves the last assertion.
+\end{proof}
+
+In the plane, the differentiability orders \(N_*(2,q)+1\) supplied by
+Theorem~\ref{thm:uniform} are unbounded in \(q\) by
+Callis~\cite[Theorem~1]{Callis}. For \(q=4\), this bound is at least eight by
+Proposition~\ref{prop:double}, whereas four derivatives suffice for nullity by
+Glutsyuk and Kudryashov~\cite[Theorem~2]{GK}.
+
+\begin{question}[Uniform finite regularity]\label{q:uniform-reg}
+For each \(d\ge2\), does there exist an integer \(k=k(d)\ge2\) such that, for
+every bounded domain \(\Omega\subset\mathbb R^d\) with \(C^k\) boundary, the
+set of regular periodic states on the collision section has Liouville measure
+zero?
+\end{question}
+
+\subsection{Near returns and tubes around exact returns}\label{sub:estimates}
+
+Write \(N=N_*(d,q)\). On any compact subset of the regular domain of
 \(B^q\) the measure of points with return distance at most \(\epsilon\) is
 \[
-O\big(\epsilon^{1/N(d,q)}\big)
+O\big(\epsilon^{1/N}\big)
   \qquad(\epsilon\downarrow0).
 \]
 Here use any smooth Riemannian distance on the section. The implicit constant can depend on the
 table, the iterate and the compact subset. Near each fixed point a component of the coordinate
-difference has some pure directional derivative of order \(k\le N(d,q)\) bounded away from zero,
+difference has some pure directional derivative of order \(k\le N\) bounded away from zero,
 by choosing a nonzero value of its homogeneous derivative polynomial and shrinking the chart.
 Take finitely many such boxes covering the fixed points in the compact set. Off them the return
 distance is bounded below.
 
-On a parallel interval inside a box let the absolute value of this component be at most
+On an interval in this direction let the component have magnitude at most
 \(C\epsilon\) on a set of length \(l>0\). Choose \(k+1\) points in that set with pairwise
-separations at least \(l/(2k+2)\), by successively excluding intervals of twice this radius. The
-divided difference formula and the repeated mean value theorem bound the absolute \(k\)-th
-derivative somewhere by \(k!(k+1)C\epsilon( (2k+2)/l)^k\). Thus \(l=O(\epsilon^{1/k})\).
-Integration across the boxes proves the estimate. It makes no uniform claim at grazing.
+separations at least \(h=l/(2k+2)\), excluding intervals of length \(2h\) successively.
+The divided difference formula gives an absolute \(k\)-th derivative bounded
+at some intermediate point by \(k!(k+1)C\epsilon/h^k\). Hence \(l=O(\epsilon^{1/k})\).
+Integration proves the estimate. It is local away from grazing.
 
-\paragraph{Computational verification.}
-The proof is purely mathematical. No theorem-proving step is delegated
-to a computer. The companion Python scripts in the repository independently
-check finite algebraic, differential and combinatorial identities used in
-the proof. Their scope is confined to those calculations.
+The tube around the exact fixed set satisfies a different estimate.
+For \(E=\operatorname{Fix}(B^q)\cap C\), with \(C\) compact in the regular
+domain, one has
+\begin{equation}\label{eq:tube}
+      \operatorname{vol}\{x:\operatorname{dist}(x,E)<\epsilon\}
+                         =O(\epsilon).
+\end{equation}
+In particular \(E\) has finite \((2d-3)\)-dimensional Hausdorff measure.
+For related local measure estimates for smooth zero sets see
+\cite{BBH}. Here a grid argument also works at the finite regularity of
+Theorem~\ref{thm:uniform}.
+
+Near each zero choose a component \(g\) of the displacement with a
+nonzero \(k\)-th directional derivative. Take a basis sufficiently close,
+vector by vector, to that direction, so every mixed derivative of order
+\(k\) in this basis is nonzero throughout a small closed coordinate box.
+This is possible by continuity of the symmetric \(k\)-linear derivative.
+Subdivide the box into \(l^n\) closed boxes, \(n=2d-2\).
+Only \(O(l^{n-1})\) meet \(g=0\). Indeed, each coordinate grid line has
+at most \(k\) zeros by Rolle's theorem. Hence the boxes with a zero on
+an edge satisfy the bound. In any remaining box all vertex values have
+the same strict sign. If the box contains a zero, some first partial
+derivative vanishes somewhere in it, since otherwise coordinatewise
+monotonicity puts both extrema at vertices. Apply induction to these
+\(n\) partial derivatives, with \(k\) decreased by one. At order zero
+the function is nowhere zero.
+
+Taking \(l\) comparable to \(1/\epsilon\) and enlarging the selected
+boxes by distance \(\epsilon\) gives \eqref{eq:tube} by a finite cover.
+The same covers give the Hausdorff measure bound. The exponent one is
+sharp by the ball example. In contrast, for the square above all points
+in a disk of radius \(c\epsilon^{1/3}\) about the orbit, for sufficiently
+small fixed \(c>0\), have return distance at most \(\epsilon\). Thus
+an \(O(\epsilon)\) estimate for approximate returns would fail even at least period four. For the
+two-bounce example of Proposition~\ref{prop:double} the same disk
+argument gives a lower bound of order \(\epsilon^{2/7}\) for the fourth iterate.
+
+\paragraph{Computational checks.}
+The proofs above are analytic and algebraic. The accompanying scripts
+test finite examples of sheet permutations, polynomial identities, local
+reflections and truncated jets. In particular the square example is
+checked by iterating in chord coordinates and by testing closure in the polygon
+equations. Direct reflection through degree seven checks planar examples from
+Proposition~\ref{prop:double} independently of perimeter elimination.
+The tests neither certify the field arguments nor run the general decision procedure.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
+\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem{BBH}
+T. Beck, S. Becker-Kahn and B. Hanin,
+\href{https://doi.org/10.1007/s00526-018-1406-y}{\emph{Nodal sets of smooth functions with finite vanishing order and \(p\)-sweepouts}},
+Calc. Var. Partial Differential Equations \textbf{57} (2018), no.~5, Paper No.~140.
 
 \bibitem{Callis}
 K.~G. Callis,
 \emph{Absolutely periodic billiard orbits of arbitrarily high order},
 \href{https://arxiv.org/abs/2209.11721}{arXiv:2209.11721} (2022).
 
+\bibitem{Fierobe}
+C. Fierobe,
+\href{https://arxiv.org/abs/2107.01888}{\emph{Projective and complex billiards, periodic orbits and Pfaffian systems}},
+Ph.D. thesis, \'Ecole Normale Sup\'erieure de Lyon, 2021.
+
 \bibitem{GlutsyukFour}
 A. Glutsyuk,
 \href{https://doi.org/10.1007/s12220-016-9679-x}{\emph{On 4-reflective complex analytic planar billiards}},
 J. Geom. Anal. \textbf{27} (2017), no.~1, 183--238.
 \href{https://arxiv.org/abs/1405.5990}{arXiv:1405.5990} (2014).
+
+\bibitem{Commute}
+A. Glutsyuk,
+\href{https://doi.org/10.2140/pjm.2020.305.577}{\emph{On commuting billiards in higher-dimensional spaces of constant curvature}},
+Pacific J. Math. \textbf{305} (2020), no.~2, 577--595.
 
 \bibitem{GlutsyukIntegral}
 A. Glutsyuk,
@@ -5682,6 +6135,21 @@ V.~Ya. Ivrii,
 \href{https://doi.org/10.1007/BF01086550}{\emph{Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator on manifolds with boundary}},
 Funct. Anal. Appl. \textbf{14} (1980), no.~2, 98--106.
 
+\bibitem{Jandhyala}
+V. Jandhyala,
+\href{https://doi.org/10.5281/zenodo.25166118}{\emph{No five-reflective complex analytic planar billiards, and Ivrii's conjecture for period five}},
+preprint, 2026.
+
+\bibitem{JZ}
+X. Jin and P. Zhang,
+\href{https://doi.org/10.1088/1361-6544/ac7701}{\emph{Birkhoff normal form and twist coefficients of periodic orbits of billiards}},
+Nonlinearity \textbf{35} (2022), no.~8, 3907--3943.
+
+\bibitem{MZ}
+S. Merenkov and V. Zharnitsky,
+\href{https://doi.org/10.1088/0951-7715/25/7/1947}{\emph{Hausdorff dimension of three-period orbits in Birkhoff billiards}},
+Nonlinearity \textbf{25} (2012), no.~7, 1947--1954.
+
 \bibitem{Rychlik}
 M.~R. Rychlik,
 \href{https://doi.org/10.4310/jdg/1214443290}{\emph{Periodic points of the billiard ball map in a convex domain}},
@@ -5693,10 +6161,20 @@ Yu. Safarov and D. Vassiliev,
 Translations of Mathematical Monographs, vol.~155,
 Amer. Math. Soc., Providence, RI, 1997.
 
+\bibitem{Shmalo}
+Y. Shmalo,
+\href{https://doi.org/10.5281/zenodo.25157693}{\emph{Periodic billiard polygons on rational disk images and Schottky doubles}},
+preprint, 2026.
+
 \bibitem{Vorobets}
 Ya.~B. Vorobets,
 \href{https://doi.org/10.1007/BF02110371}{\emph{On the measure of the set of periodic points of the billiard}},
 Math. Notes \textbf{55} (1994), no.~5, 455--460.
+
+\bibitem{Weinreich}
+M. Weinreich,
+\href{https://doi.org/10.1016/j.aim.2025.110674}{\emph{Algebraic billiards in the Fermat hyperbola}},
+Adv. Math. \textbf{483} (2025), Paper No.~110674.
 
 \bibitem{Wojtkowski}
 M.~P. Wojtkowski,

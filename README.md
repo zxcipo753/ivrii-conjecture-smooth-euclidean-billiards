@@ -6,13 +6,13 @@ For a bounded smooth Euclidean domain of dimension $d\ge 2$, let $B$ be its spec
 
 The regular periodic states lie in countable unions of smooth hypersurfaces and have Liouville measure zero. The sharp Hausdorff dimension bounds are $2d-3$ on the collision section and $2d-2$ in the unit interior phase space. Period-three trajectories in the ball attain both.
 
-The proof shows that a formal identity on oriented lines has zero optical action, whereas a periodic polygon has positive length. The same argument applies to Plakhov’s exterior rays returning to their original oriented line. Appendix A gives a computable order bound $N(d,q)$ uniform over tables, a $C^{N(d,q)+1}$ regularity criterion for the fixed iterate, and a local $O(\epsilon^{1/N(d,q)})$ estimate for near returns.
+The proof shows that a formal identity on oriented lines has zero optical action, whereas a periodic polygon has positive length. The same argument applies to Plakhov’s exterior rays returning to their original oriented line. Appendix A establishes a computable uniform order bound $N(d,q)$, a $C^{N(d,q)+1}$ regularity criterion for fixed period $q$, repeated two-bounce lower bounds $N_*(d,4)\ge 7,5,3$ ($d=2,3,\ge 4$) with exact-tube versus $\epsilon^{2/7}$ near-return comparisons, and the uniform finite regularity problem across all periods.
 
 ## Files
 
-- [main.tex](main.tex) contains the full manuscript and bibliography.
+- [main.tex](main.tex) contains the full 104-page manuscript and bibliography.
 - [main.pdf](main.pdf) is the compiled paper.
-- [verify/](verify/) contains 21 standalone Python checks and their runner.
+- [verify/](verify/) contains 22 standalone Python checks and their runner.
 
 ## Build and verify
 
