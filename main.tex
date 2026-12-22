@@ -37,10 +37,11 @@
 \widowpenalty=5500
 \clubpenalty=5500
 \allowdisplaybreaks[1]
+\hyphenation{Antigravity}
 
 \title{Finite-Order Nondegeneracy and Measure-Zero\\Periodic Trajectories for Smooth Euclidean Billiards}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{15 December 2026}
+\date{December 15, 2026}
 
 \begin{document}
 \maketitle
@@ -67,7 +68,8 @@ orbit traversed twice the largest possible order is seven in dimension
 two, five in dimension three and three in higher dimensions. On compact subsets of the
 regular domain the fixed set has a tube of volume \(O(\epsilon)\) at radius
 \(\epsilon\). We also bound the volume of approximate returns and treat
-exterior rays returning to their original oriented lines.
+exterior rays returning to their original oriented lines. The main formal,
+dynamical, and uniform finite-order theorems are machine-checked in Lean~4.
 \end{abstract}
 
 \phantomsection
@@ -151,7 +153,7 @@ chosen. Intersections in an auxiliary path need not be first hits, and the
 path may use a different mirror germ at every step.
 
 \begin{mainthm}[Formal path theorem]\label{thm:formal}
-Consider any finite list of real formal hypersurface graphs. Start with the full \(2d-2\)
+Let \(d\ge 2\). Consider any finite list of real formal hypersurface graphs. Start with the full \(2d-2\)
 parameters of a line near a prescribed oriented line, and choose transverse contacts on the
 graphs successively, using the implicit function theorem and reflecting the oriented line at
 each step. The reference contacts and lines must agree at the centers of substitution. Each occurrence
@@ -6077,6 +6079,7 @@ an \(O(\epsilon)\) estimate for approximate returns would fail even at least per
 two-bounce example of Proposition~\ref{prop:double} the same disk
 argument gives a lower bound of order \(\epsilon^{2/7}\) for the fourth iterate.
 
+\clearpage
 \paragraph{Computational checks.}
 The proofs above are analytic and algebraic. The accompanying scripts
 test finite examples of sheet permutations, polynomial identities, local
@@ -6086,8 +6089,38 @@ equations. Direct reflection through degree seven checks planar examples from
 Proposition~\ref{prop:double} independently of perimeter elimination.
 The tests neither certify the field arguments nor run the general decision procedure.
 
+\paragraph{Formal verification (\(d\ge 2\), \(N=N_*\)).}
+In Lean~4, \texttt{Ivrii.Formal.Uniform.all\_spec} proves zero optical action
+for full transverse formal identities on oriented lines with a final isometry
+(Theorem~\ref{thm:formal}), the dynamical theorem (Theorem~\ref{thm:periodic})
+and the uniform finite-order theorem without additional hypotheses,
+establishing the cubic norm and quartic sign tests, algebraic transfer, both
+quadric power-norm assertions, nonalgebraic transfer and freeness at
+nonalgebraic ends of reduced paths.
+For bounded smooth Euclidean domains in every dimension \(d \ge 2\), each
+positive collision iterate \(q\) has finite-order nondegeneracy at every
+regular fixed point, with a computable least positive uniform bound \(N(d,q)\)
+that also gives detection and fixed-set nullity on the section for
+\(C^{N(d,q)+1}\) boundaries.
+
+Lean proves nullity, countable smooth hypersurface covers and sharp Hausdorff
+dimension bounds \(2d-3\) and \(2d-2\) for the regular periodic set on the
+cosine-weighted collision section and its unit-speed suspension in interior
+phase space with induced surface measure, respectively, and proves phase-space
+nullity of grazing and finite-time collision accumulation in both time
+directions.
+Identification with a separately defined continuous-time flow, comparison with
+other Liouville normalizations and the spectral deduction of the two-term Weyl
+law are outside these results.
+
+A scan of 1,608~project source files found no \texttt{sorry}, custom axioms or
+\texttt{native\_decide}, and the logs record two Lean replays of 1,422~modules
+each and a successful Rust \texttt{nanoda\_bin} check of 107,591 declarations
+exported from 13~roots whose only axioms are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \clearpage
 \phantomsection
